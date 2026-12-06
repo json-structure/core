@@ -5,7 +5,7 @@ category: std
 docname: draft-vasters-json-structure-core-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-06-09
+date: 2026-12-06
 consensus: true
 v: 4
 area: Web and Internet Transport
@@ -1462,8 +1462,14 @@ The permitted values for `uuidEncoding` are:
   format with dashes (e.g., `550e8400-e29b-41d4-a716-446655440000`). This is the
   default.
 - `base32hex`: The UUID value is encoded as a 26-character unpadded base32hex
-  string as defined in Section 7 of {{RFC4648}}
+  string as defined in Section 7 of {{RFC4648}}, using the uppercase extended
+  hexadecimal alphabet
   (e.g., `AK788072JD0T99OM8HJ5AH0000`).
+
+Encode the 16 UUID octets in {{RFC9562}} network order, most significant bit
+first. Padding MUST be omitted and the final two unused bits MUST be zero.
+A decoder MUST reject a non-canonical final symbol. This is not an encoding
+of a platform's mixed-endian GUID memory layout.
 
 If `uuidEncoding` is not specified, the default encoding is `rfc9562`.
 
