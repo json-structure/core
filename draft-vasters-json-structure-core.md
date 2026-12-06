@@ -5,7 +5,7 @@ category: std
 docname: draft-vasters-json-structure-core-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-06-09
+date: 2026-12-06
 consensus: true
 v: 4
 area: Web and Internet Transport
@@ -1664,8 +1664,10 @@ use in any type declaration or as the type of a schema element. Abstract types
 are used as base types for extension via `$extends` or as add-in types via
 `$addins`.
 
-Abstract types implicitly permit additional properties (`additionalProperties`
-is always `true`).
+Abstract types are open to extension, not to instance values. They MUST omit
+`additionalProperties`. This openness is not an inherited `true` constraint:
+a concrete extending type MAY be closed after inherited and local properties
+have been merged.
 
 - **Value**: A boolean (`true` or `false`).
 - **Rules**:
@@ -1673,8 +1675,8 @@ is always `true`).
     `tuple`.
   - Abstract types MUST NOT be used as the type of a schema element or
     referenced via `$ref`.
-  - The `additionalProperties` keyword MUST NOT be used on abstract types (its
-    value is implicitly `true`).
+  - The `additionalProperties` keyword MUST NOT be used on a type whose
+    `abstract` value is `true`.
   - Abstract types MAY extend other abstract types via `$extends`.
 
 ### The `$extends` Keyword {#extends-keyword}
