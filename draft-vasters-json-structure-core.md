@@ -1646,7 +1646,15 @@ them.
 
 Add-in types are advertised in the schema document through the `$offers`
 keyword, which is a map that defines add-in names for add-in schema definitions
-that exist in the document.
+that resolve in its effective definitions after imports.
+
+An imported document's root offers remain available through the reachable
+import graph {{JSTRUCT-IMPORT}}, including transitive imports. Their definitions
+and target types retain the imported document's identity and namespace.
+A processor MUST resolve this graph rather than assume a global list of
+feature names. Repeated advertisements of the same resolved definitions are
+equivalent; advertisements of different definitions under one name are a
+conflict and MUST be rejected.
 
 Add-ins are applied to a schema by referencing the add-in name in the `$uses`
 keyword that is available only in instance documents. The `$uses` keyword is a
@@ -1719,8 +1727,8 @@ add-in schema definitions.
   - The `$offers` keyword MUST only be used in the root object of a schema
     document.
   - The value of `$offers` MUST be a map where each key is a string and each
-    value is a JSON Pointer to an add-in schema definition in the same document
-    or a set of JSON Pointers to add-in schema definitions in the same document.
+    value is a JSON Pointer to an add-in schema definition in the effective
+    document, or a set of such pointers, including imported definitions.
     If the value is a set, the add-in name selects all add-in schema definitions
     at the same time.
   - The keys in the `$offers` map MUST be unique.
@@ -1736,8 +1744,8 @@ that references a parent schema.
 - **Rules**:
   - The `$uses` keyword MUST only be used in instance documents.
   - The value of `$uses` MUST be a set of strings that are either:
-     - add-in names advertised in the `$offers` keyword of the schema document
-       referenced by the `$schema` keyword of the instance document or
+     - add-in names offered by the schema referenced by `$schema`, including
+       its reachable imported providers, or
      - JSON Pointers to add-in schema definitions in the same meta-schema
        document.
 
