@@ -12,22 +12,23 @@ that enforces strict typing, modularity, and determinism. JSON Structure
 describes JSON-encoded data such that mapping to and from programming languages
 and databases and other data formats is straightforward. 
     " name="description">
-<meta content="xml2rfc 3.33.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="Internet-Draft" name="keyword">
 <meta content="draft-vasters-json-structure-core-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.33.0
-    Python 3.12.13
-    ConfigArgParse 1.7
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.0.2
-    platformdirs 4.9.6
+    lxml 6.2.1
+    natsort 8.4.0
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.7.0
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-vasters-json-structure-core.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -63,7 +64,6 @@ and databases and other data formats is straightforward.
   src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: italic;
@@ -112,7 +112,6 @@ and databases and other data formats is straightforward.
   src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: normal;
@@ -177,7 +176,6 @@ and databases and other data formats is straightforward.
   font-display: swap;
   src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 }
 
 @font-face {
@@ -1031,7 +1029,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1046,11 +1044,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">JSON Structure: Core</td>
-<td class="right">December 2025</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Vasters</td>
-<td class="center">Expires 7 June 2026</td>
+<td class="center">Expires 9 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1063,12 +1061,12 @@ svg {
 <dd class="internet-draft">draft-vasters-json-structure-core-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2025-12-04" class="published">4 December 2025</time>
+<time datetime="2026-12-06" class="published">6 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2026-06-07">7 June 2026</time></dd>
+<dd class="expires"><time datetime="2027-06-09">9 June 2027</time></dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
 <div class="author">
@@ -1117,7 +1115,7 @@ and databases and other data formats is straightforward.<a href="#section-abstra
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 7 June 2026.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 9 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1126,7 +1124,7 @@ and databases and other data formats is straightforward.<a href="#section-abstra
 <a href="#name-copyright-notice" class="section-name selfRef">Copyright Notice</a>
         </h2>
 <p id="section-boilerplate.2-1">
-            Copyright (c) 2025 IETF Trust and the persons identified as the
+            Copyright (c) 2026 IETF Trust and the persons identified as the
             document authors. All rights reserved.<a href="#section-boilerplate.2-1" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.2-2">
             This document is subject to BCP 78 and the IETF Trust's Legal
@@ -1366,16 +1364,19 @@ and databases and other data formats is straightforward.<a href="#section-abstra
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-changes-from-draft-vasters-" class="internal xref">Changes from draft-vasters-json-structure-core-01</a></p>
+            <p id="section-toc.1-1.11.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-changes-from-draft-vasters-" class="internal xref">Changes from draft-vasters-json-structure-core-02</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-changes-from-draft-vasters-j" class="internal xref">Changes from draft-vasters-json-structure-core-00</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-changes-from-draft-vasters-j" class="internal xref">Changes from draft-vasters-json-structure-core-01</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-changes-from-draft-vasters-js" class="internal xref">Changes from draft-vasters-json-structure-core-00</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -3391,7 +3392,7 @@ as an annotation for <code>binary</code> types.<a href="#section-3.8.4-1" class=
 <pre>
 {
   "type": "binary",
-  "encoding": "base64"
+  "contentEncoding": "base64"
 }
 </pre><a href="#section-3.8.4-5" class="pilcrow">¶</a>
 </div>
@@ -3428,8 +3429,8 @@ as an annotation for <code>binary</code> types.<a href="#section-3.8.4-1" class=
 <pre>
 {
   "type": "binary",
-  "encoding": "base64",
-  "compression": "gzip"
+  "contentEncoding": "base64",
+  "contentCompression": "gzip"
 }
 </pre><a href="#section-3.8.5-5" class="pilcrow">¶</a>
 </div>
@@ -3449,8 +3450,8 @@ used as an annotation for <code>binary</code> types.<a href="#section-3.8.6-1" c
 <pre>
 {
   "type": "binary",
-  "encoding": "base64",
-  "mediaType": "image/png"
+  "contentEncoding": "base64",
+  "contentMediaType": "image/png"
 }
 </pre><a href="#section-3.8.6-4" class="pilcrow">¶</a>
 </div>
@@ -4078,50 +4079,71 @@ registry.<a href="#section-9-2" class="pilcrow">¶</a></p>
 </div>
 </section>
 </div>
-<div id="changes-from-draft-vasters-json-structure-core-01">
+<div id="changes-from-draft-vasters-json-structure-core-02">
 <section id="appendix-A">
       <h2 id="name-changes-from-draft-vasters-">
-<a href="#name-changes-from-draft-vasters-" class="section-name selfRef">Changes from draft-vasters-json-structure-core-01</a>
+<a href="#name-changes-from-draft-vasters-" class="section-name selfRef">Changes from draft-vasters-json-structure-core-02</a>
       </h2>
 <ul class="normal">
 <li class="normal" id="appendix-A-1.1">
-          <p id="appendix-A-1.1.1">Fixed <code>$ref</code> paths in examples to correctly include <code>#/definitions/</code> prefix
-for types defined in the definitions section.<a href="#appendix-A-1.1.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-1.1.1">Fixed grammar error ("an valid" → "a valid") in tuple example.<a href="#appendix-A-1.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-1.2">
+          <p id="appendix-A-1.2.1">Fixed awkward phrasing ("require for all" → "require all") in inline unions.<a href="#appendix-A-1.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-1.3">
+          <p id="appendix-A-1.3.1">Corrected RFC 3339 production name from <code>time</code> to <code>full-time</code>.<a href="#appendix-A-1.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-1.4">
+          <p id="appendix-A-1.4.1">Added JSON Structure Relations to companion specification references.<a href="#appendix-A-1.4.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+</section>
+</div>
+<div id="changes-from-draft-vasters-json-structure-core-01">
+<section id="appendix-B">
+      <h2 id="name-changes-from-draft-vasters-j">
+<a href="#name-changes-from-draft-vasters-j" class="section-name selfRef">Changes from draft-vasters-json-structure-core-01</a>
+      </h2>
+<ul class="normal">
+<li class="normal" id="appendix-B-1.1">
+          <p id="appendix-B-1.1.1">Fixed <code>$ref</code> paths in examples to correctly include <code>#/definitions/</code> prefix
+for types defined in the definitions section.<a href="#appendix-B-1.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
 </div>
 <div id="changes-from-draft-vasters-json-structure-core-00">
-<section id="appendix-B">
-      <h2 id="name-changes-from-draft-vasters-j">
-<a href="#name-changes-from-draft-vasters-j" class="section-name selfRef">Changes from draft-vasters-json-structure-core-00</a>
+<section id="appendix-C">
+      <h2 id="name-changes-from-draft-vasters-js">
+<a href="#name-changes-from-draft-vasters-js" class="section-name selfRef">Changes from draft-vasters-json-structure-core-00</a>
       </h2>
 <ul class="normal">
-<li class="normal" id="appendix-B-1.1">
-          <p id="appendix-B-1.1.1">Added <code>integer</code> as an alias for <code>int32</code> to improve compatibility with
-simple JSON Schema definitions and user habits.<a href="#appendix-B-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="appendix-C-1.1">
+          <p id="appendix-C-1.1.1">Added <code>integer</code> as an alias for <code>int32</code> to improve compatibility with
+simple JSON Schema definitions and user habits.<a href="#appendix-C-1.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-1.2">
-          <p id="appendix-B-1.2.1">Updated the <code>$extends</code> keyword to accept either a single JSON Pointer
+        <li class="normal" id="appendix-C-1.2">
+          <p id="appendix-C-1.2.1">Updated the <code>$extends</code> keyword to accept either a single JSON Pointer
 or an array of JSON Pointers, enabling multiple inheritance for object
-and tuple types.<a href="#appendix-B-1.2.1" class="pilcrow">¶</a></p>
+and tuple types.<a href="#appendix-C-1.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="appendix-B-1.3">
-          <p id="appendix-B-1.3.1">Fixed inconsistent <code>$ref</code> usage in examples throughout the document.<a href="#appendix-B-1.3.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="appendix-C-1.3">
+          <p id="appendix-C-1.3.1">Fixed inconsistent <code>$ref</code> usage in examples throughout the document.<a href="#appendix-C-1.3.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
 </div>
 <div id="acknowledgments">
-<section id="appendix-C">
+<section id="appendix-D">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-C-1">TODO acknowledge.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-D-1">TODO acknowledge.<a href="#appendix-D-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-D">
+<section id="appendix-E">
       <h2 id="name-authors-address">
 <a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
       </h2>
