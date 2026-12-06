@@ -5,7 +5,7 @@ category: std
 docname: draft-vasters-json-structure-core-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-06-09
+date: 2026-12-06
 consensus: true
 v: 4
 area: Web and Internet Transport
@@ -1169,7 +1169,8 @@ An inline definition of a compound type in a union is NOT permitted:
 
 ### Prohibition of Top-Level Unions {#prohibition-of-top-level-unions}
 
-- The root of a JSON Structure document MUST NOT be an array.
+- A schema document MUST be a JSON object. This does not restrict the type of
+  its instance root, which MAY be an array or any other permitted type.
 - If a type union is desired as the type of the root of a document instance, the
   `$root` keyword MUST be used to designate a type union as the root type.
 
