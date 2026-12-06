@@ -5,7 +5,7 @@ category: std
 docname: draft-vasters-json-structure-core-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-06-09
+date: 2026-12-06
 consensus: true
 v: 4
 area: Web and Internet Transport
@@ -1183,6 +1183,21 @@ case-sensitive.
 
 If names need to contain characters outside of this range, consider using the
 {{JSTRUCT-ALTNAMES}} extension specification to define those.
+
+Dollar-prefixed JSON property names are a common case. Declare a conforming
+logical name and use the `json` purpose of `altnames` {{JSTRUCT-ALTNAMES}} for
+the encoded name. With `JSONStructureAlternateNames` enabled, this property
+declaration uses `"$type"` in JSON:
+
+~~~ json
+{
+  "typeTag": { "type": "string", "altnames": { "json": "$type" } }
+}
+~~~
+
+Name-based declarations, including `required`, still use `typeTag`. This mapping
+does not apply to Core's own dollar-prefixed schema keywords, whose syntax and
+meaning are defined separately.
 
 ## Structural Keywords {#structural-keywords}
 
