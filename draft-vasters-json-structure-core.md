@@ -1427,6 +1427,30 @@ Type annotation keywords provide additional metadata about the underlying type.
 These keywords are used for documentation and validation of additional
 constraints on types.
 
+### The `options` Keyword {#options-keyword}
+
+`options` documents known values without closing the value domain. It MAY occur
+on a primitive type or its nullable union. Its value MUST be an array of objects
+with a REQUIRED `key` and OPTIONAL `description` string. No other members are
+permitted unless an enabled extension defines them.
+
+Each key MUST conform to the declared value type and use its normal JSON
+representation; an `int64` key, for example, is a string. Keys MUST be unique
+under that type's value equality, without lossy numeric conversion. If `enum`
+or `const` is present, every documented key MUST agree with that constraint.
+Unlisted values remain permitted unless another constraint excludes them;
+`options` alone neither changes their encoding nor selects a default.
+
+~~~json
+{
+  "type": "int64",
+  "options": [
+    { "key": "0", "description": "Automatic" },
+    { "key": "1", "description": "Manual" }
+  ]
+}
+~~~
+
 ### The `maxLength` Keyword {#maxlength-keyword}
 
 Specifies a non-negative integer bound on the number of Unicode scalar values
