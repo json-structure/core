@@ -37,6 +37,7 @@ informative:
   RFC1951:
   RFC1952:
   RFC7932:
+  RFC8785:
   JSTRUCT-ALTNAMES:
     title: "JSON Structure Alternate Names"
     author:
