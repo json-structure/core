@@ -5,7 +5,7 @@ category: std
 docname: draft-vasters-json-structure-core-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-06-09
+date: 2026-12-06
 consensus: true
 v: 4
 area: Web and Internet Transport
@@ -1133,6 +1133,17 @@ specification.
   one type in the union, the JSON node MUST be considered to be of the first
   matching type in the union.
 
+Annotations are not prohibited merely because `type` is a union:
+
+| Annotation | Applicability |
+|---|---|
+| Whole-member documentation, such as `description` and `examples` | Describes the union as a whole. |
+| Type-specific facets or representations | MUST have an unambiguous eligible branch under the keyword's rules. |
+
+A facet MUST NOT be interpreted under whichever heterogeneous branch happens
+to match an instance. Where its applicability is ambiguous, annotate reusable
+branch types instead. This rule does not permit `enum` on a union.
+
 **Examples:**
 
 Union of a string and a compound type:
@@ -1155,7 +1166,10 @@ A valid union of a string and a `map` of strings:
 
 ~~~ json
 {
-  "type": ["string", { "type": "map", "values": { "type": "string" } } ]
+  "type": ["string", { "$ref": "#/definitions/StringMap" }],
+  "definitions": {
+    "StringMap": { "type": "map", "values": { "type": "string" } }
+  }
 }
 ~~~
 
