@@ -33,6 +33,7 @@ normative:
   RFC8259:
   RFC8949:
 informative:
+  RFC8927:
   JSTRUCT-PRIMER:
     title: "JSON Structure Primer"
     target: https://github.com/json-structure/primer-and-samples/blob/main/json-structure-primer.md
@@ -100,6 +101,12 @@ database constructs. JSON Schema provides general constraints on JSON
 instances and remains appropriate where its validation vocabulary is the
 contract. Similar syntax does not imply interchangeable schemas. The primer
 {{JSTRUCT-PRIMER}} compares the models and their intended uses.
+
+JSON Type Definition (JTD) {{RFC8927}} likewise uses restricted forms and
+discriminated records for predictable code generation. JSON Structure adds
+a wider primitive type system and modular extension facilities. RFC 8927 is
+an Experimental RFC in the Independent Submission stream; its publication
+does not imply IETF consensus on JTD or on this proposal.
 
 Complementing _JSON Structure_ are a set of extension specifications that extend
 the core schema language with additional, OPTIONAL features:
