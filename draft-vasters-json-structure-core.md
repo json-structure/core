@@ -5,9 +5,9 @@ category: std
 docname: draft-vasters-json-structure-core-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2025-07-02
+date: 2026-06-09
 consensus: true
-v: 3
+v: 4
 area: Web and Internet Transport
 workgroup: Building Blocks for HTTP APIs
 keyword: Internet-Draft
@@ -62,6 +62,11 @@ informative:
     author:
       - fullname: Clemens Vasters
     target: https://json-structure.github.io/validation
+  JSTRUCT-RELATIONS:
+    title: "JSON Structure Relations"
+    author:
+      - fullname: Clemens Vasters
+    target: https://json-structure.github.io/relations
 
 --- abstract
 
@@ -103,6 +108,8 @@ the core schema language with additional, OPTIONAL features:
   have no structural impact on the schema.
 - _JSON Structure: Composition_ {{JSTRUCT-COMPOSITION}}: Defines a set of
   conditional composition rules for evaluating schemas.
+- _JSON Structure: Relations_ {{JSTRUCT-RELATIONS}}: Declares identity
+  constraints and inter-type relationships for objects and tuples.
 
 
 These extension specifications are enabled by the extensibility
@@ -466,7 +473,7 @@ A time-of-day value.
 
 - Base type: `string`
 - Constraints:
-  - The string value MUST conform to the {{RFC3339}} `time` format.
+  - The string value MUST conform to the {{RFC3339}} `full-time` format.
 
 #### `duration` {#duration}
 
@@ -554,7 +561,7 @@ type or a locally declared compound type.
 ~~~ json
 {
   "type": "array",
-  "items": { "type": { "$ref": "#/Namespace/TypeName" } }
+  "items": { "type": { "$ref": "#/definitions/Namespace/TypeName" } }
 }
 ~~~
 
@@ -578,7 +585,7 @@ Example:
 ~~~ json
 {
   "type": "set",
-  "items": { "$ref": "#/Namespace/TypeName" }
+  "items": { "type": { "$ref": "#/definitions/Namespace/TypeName" } }
 }
 ~~~
 
@@ -604,7 +611,7 @@ Example:
 ~~~ json
 {
   "type": "map",
-  "values": { "$ref": "#/StringType" }
+  "values": { "type": { "$ref": "#/definitions/StringType" } }
 }
 ~~~
 
@@ -642,7 +649,7 @@ Example:
 }
 ~~~
 
-The following JSON node is an valid instance of the `tuple` type defined above:
+The following JSON node is a valid instance of the `tuple` type defined above:
 
 ~~~ json
 ["Alice", 42]
@@ -710,7 +717,7 @@ or:
 
 ##### Inline Unions {#inline-unions}
 
-Inline unions require for all type choices to extend a common base type.
+Inline unions require all type choices to extend a common base type.
 
 This is expressed by using the `$extends` ({{extends-keyword}}) keyword in the
 `choice` declaration. The `$extends` keyword MUST refer to a schema that defines
@@ -736,8 +743,8 @@ Example:
   "$extends": "#/definitions/Address",
   "selector": "addressType",
   "choices": {
-    "StreetAddress": { "$ref": "#/definitions/StreetAddress" },
-    "PostOfficeBoxAddress": { "$ref": "#/definitions/PostOfficeBoxAddress" }
+    "StreetAddress": { "type": { "$ref": "#/definitions/StreetAddress" } },
+    "PostOfficeBoxAddress": { "type": { "$ref": "#/definitions/PostOfficeBoxAddress" } }
   },
   "definitions" : {
     "Address": {
@@ -1133,7 +1140,7 @@ Union of a string and a compound type:
 
 ~~~ json
 {
-  "type": ["string", { "$ref": "#/Namespace/TypeName" } ]
+  "type": ["string", { "$ref": "#/definitions/Namespace/TypeName" } ]
 }
 ~~~
 
@@ -1270,7 +1277,7 @@ Examples:
 ~~~ json
 {
   "type": "array",
-  "items": { "type": { "$ref": "#/Namespace/TypeName" }}
+  "items": { "type": { "$ref": "#/definitions/Namespace/TypeName" }}
 }
 ~~~
 
@@ -1698,21 +1705,25 @@ is always `true`).
 
 ### The `$extends` Keyword {#extends-keyword}
 
-The `$extends` keyword merges all properties from an abstract base type into the
-extending type.
+The `$extends` keyword merges all properties from one or more abstract base
+types into the extending type.
 
 If the type using `$extends` is marked as `abstract` and referenced via
 `$addins`, the composite type _replaces_ the base type in the type model of the
 document.
 
-- **Value**: A JSON Pointer to an abstract type.
+- **Value**: A JSON Pointer to an abstract type, or an array of JSON Pointers to
+  abstract types.
 - **Rules**:
   - The `$extends` keyword MUST only be used in schemas of type `object` and
     `tuple`.
-  - The value of `$extends` MUST be a valid JSON Pointer that points to an
-    abstract type within the same document.
-  - The extending type MUST merge the abstract type’s properties and constraints
+  - The value of `$extends` MUST be a valid JSON Pointer or an array of valid
+    JSON Pointers that point to abstract types within the same document.
+  - The extending type MUST merge the abstract type's properties and constraints
     and MUST NOT redefine any inherited property.
+  - When multiple base types are specified, properties are merged in array
+    order. If multiple base types define a property with the same name, the
+    property from the first base type in the array takes precedence.
 
 ### The `$offers` Keyword {#offers-keyword}
 
@@ -1859,6 +1870,30 @@ IANA shall be requested to register the parameter `schema` for the
 registry.
 
 --- back
+
+# Changes from draft-vasters-json-structure-core-02
+{:numbered="false"}
+
+- Fixed grammar error ("an valid" → "a valid") in tuple example.
+- Fixed awkward phrasing ("require for all" → "require all") in inline unions.
+- Corrected RFC 3339 production name from `time` to `full-time`.
+- Added JSON Structure Relations to companion specification references.
+
+# Changes from draft-vasters-json-structure-core-01
+{:numbered="false"}
+
+- Fixed `$ref` paths in examples to correctly include `#/definitions/` prefix
+  for types defined in the definitions section.
+
+# Changes from draft-vasters-json-structure-core-00
+{:numbered="false"}
+
+- Added `integer` as an alias for `int32` to improve compatibility with
+  simple JSON Schema definitions and user habits.
+- Updated the `$extends` keyword to accept either a single JSON Pointer
+  or an array of JSON Pointers, enabling multiple inheritance for object
+  and tuple types.
+- Fixed inconsistent `$ref` usage in examples throughout the document.
 
 # Acknowledgments
 {:numbered="false"}
