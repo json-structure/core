@@ -1657,8 +1657,8 @@ equivalent; advertisements of different definitions under one name are a
 conflict and MUST be rejected.
 
 Add-ins are applied to a schema by referencing the add-in name in the `$uses`
-keyword that is available only in instance documents. The `$uses` keyword is a
-set of add-in names that are applied to the schema for the document.
+keyword at the document root. A schema is itself an instance of its meta-schema,
+so it MAY select features offered by that parent in the same way.
 
 ~~~ json
 {
@@ -1676,8 +1676,8 @@ set of add-in names that are applied to the schema for the document.
 
 The `abstract` keyword declares a type as abstract. This prohibits its direct
 use in any type declaration or as the type of a schema element. Abstract types
-are used as base types for extension via `$extends` or as add-in types via
-`$addins`.
+are used as base types for extension via `$extends` or advertised as add-ins via
+`$offers`.
 
 Abstract types are open to extension, not to instance values. They MUST omit
 `additionalProperties`. This openness is not an inherited `true` constraint:
@@ -1699,9 +1699,9 @@ have been merged.
 The `$extends` keyword merges all properties from one or more abstract base
 types into the extending type.
 
-If the type using `$extends` is marked as `abstract` and referenced via
-`$addins`, the composite type _replaces_ the base type in the type model of the
-document.
+An abstract type selected as an add-in MAY extend a concrete target. Its
+properties augment that target in the effective model for the selected document;
+they do not create a separately assignable subtype.
 
 - **Value**: A JSON Pointer to an abstract type, or an array of JSON Pointers to
   abstract types.
@@ -1709,7 +1709,8 @@ document.
   - The `$extends` keyword MUST only be used in schemas of type `object` and
     `tuple`, or on an inline `choice` as specified in {{inline-unions}}.
   - The value of `$extends` MUST be a valid JSON Pointer or an array of valid
-    JSON Pointers that point to abstract types within the same document.
+    JSON Pointers that resolve in the effective document. Ordinary inheritance
+    requires abstract bases; a selected add-in MAY target concrete types.
   - The extending type MUST merge the abstract type's properties and constraints
     and MUST NOT redefine any inherited property.
   - When multiple base types are specified, properties are merged in array
@@ -1735,19 +1736,36 @@ add-in schema definitions.
 
 ### The `$uses` Keyword {#uses-keyword}
 
-The `$uses` keyword is used to apply add-in types to a schema _in an instance
-document_ that references the schema. The keyword MAY be used in a meta-schema
-that references a parent schema.
+The `$uses` keyword selects add-ins for the current document. It MUST occur
+only at the root metadata position. The same spelling inside data does not
+activate a feature.
 
 - **Value**: A set of add-in names or JSON Pointers to add-in schema definitions
   in the same meta-schema document.
 - **Rules**:
-  - The `$uses` keyword MUST only be used in instance documents.
-  - The value of `$uses` MUST be a set of strings that are either:
-     - add-in names offered by the schema referenced by `$schema`, including
-       its reachable imported providers, or
-     - JSON Pointers to add-in schema definitions in the same meta-schema
-       document.
+  - Names resolve against offers from the schema selected by `$schema`,
+    including reachable imported providers.
+  - A schema or meta-schema document MAY also select local add-in definitions
+    by JSON Pointer. These affect its locally assembled model, not its parent.
+  - Every selection MUST resolve to applicable add-in definitions. Unknown
+    names, unresolved pointers, conflicting offers, conflicting contributions,
+    and inapplicable targets MUST be reported as errors before validation.
+
+A processor first resolves imports and feature selections, then forms an
+effective model with inherited and contributed properties known before closure
+or member-name checks. Imported add-ins target the identified imported
+definition, not an unrelated local type with the same name. The effective
+constraints govern validation, documentation, and projection alike.
+
+When a schema document is validated, named selections augment its parent
+meta-schema. Its own `$offers` advertises features for its consumers; advertising
+does not activate them. Local assembly and validation against the parent MUST
+be kept distinct. Selecting a parent feature does not implicitly select a local
+offer with the same name.
+
+Effective-model construction MUST NOT modify the source document or a shared
+cached model. Feature contributions are additions, not instance data:
+validation MUST NOT silently add declared properties to an instance.
 
 # Reserved Keywords {#reserved-keywords}
 
