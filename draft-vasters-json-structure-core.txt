@@ -4,8 +4,8 @@
 
 Building Blocks for HTTP APIs                                 C. Vasters
 Internet-Draft                                     Microsoft Corporation
-Intended status: Standards Track                             9 June 2026
-Expires: 11 December 2026
+Intended status: Standards Track                         6 December 2026
+Expires: 9 June 2027
 
 
                           JSON Structure: Core
@@ -47,7 +47,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 11 December 2026.
+   This Internet-Draft will expire on 9 June 2027.
 
 Copyright Notice
 
@@ -1601,7 +1601,7 @@ Table of Contents
 
    {
      "type": "binary",
-     "encoding": "base64"
+     "contentEncoding": "base64"
    }
 
 3.8.5.  The contentCompression Keyword
@@ -1628,8 +1628,8 @@ Table of Contents
 
    {
      "type": "binary",
-     "encoding": "base64",
-     "compression": "gzip"
+     "contentEncoding": "base64",
+     "contentCompression": "gzip"
    }
 
 3.8.6.  The contentMediaType Keyword
@@ -1644,8 +1644,8 @@ Table of Contents
 
    {
      "type": "binary",
-     "encoding": "base64",
-     "mediaType": "image/png"
+     "contentEncoding": "base64",
+     "contentMediaType": "image/png"
    }
 
 3.9.  Documentation Keywords
