@@ -1397,40 +1397,45 @@ top. The core language is a data-definition language.<a href="#section-1-2" clas
 <p id="section-1-3">The "Validation" and "Conditional Composition" extension specifications add
 rules that allow for complex pattern matching of <em>JSON Structure</em> documents
 against JSON data for document validation purposes.<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4">Complementing <em>JSON Structure</em> are a set of extension specifications that extend
-the core schema language with additional, <span class="bcp14">OPTIONAL</span> features:<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-4">JSON Structure prioritizes declared types and mappings to programming and
+database constructs. JSON Schema provides general constraints on JSON
+instances and remains appropriate where its validation vocabulary is the
+contract. Similar syntax does not imply interchangeable schemas. The primer
+<span>[<a href="#JSTRUCT-PRIMER" class="cite xref">JSTRUCT-PRIMER</a>]</span> compares the models and their intended uses.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-5">Complementing <em>JSON Structure</em> are a set of extension specifications that extend
+the core schema language with additional, <span class="bcp14">OPTIONAL</span> features:<a href="#section-1-5" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-1-5.1">
-          <p id="section-1-5.1.1"><em>JSON Structure: Import</em> <span>[<a href="#JSTRUCT-IMPORT" class="cite xref">JSTRUCT-IMPORT</a>]</span>: Defines a mechanism for importing
-external schemas and definitions into a schema document.<a href="#section-1-5.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-1-6.1">
+          <p id="section-1-6.1.1"><em>JSON Structure: Import</em> <span>[<a href="#JSTRUCT-IMPORT" class="cite xref">JSTRUCT-IMPORT</a>]</span>: Defines a mechanism for importing
+external schemas and definitions into a schema document.<a href="#section-1-6.1.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-1-5.2">
-          <p id="section-1-5.2.1"><em>JSON Structure: Alternate Names and Descriptions</em> <span>[<a href="#JSTRUCT-ALTNAMES" class="cite xref">JSTRUCT-ALTNAMES</a>]</span>:
+        <li class="normal" id="section-1-6.2">
+          <p id="section-1-6.2.1"><em>JSON Structure: Alternate Names and Descriptions</em> <span>[<a href="#JSTRUCT-ALTNAMES" class="cite xref">JSTRUCT-ALTNAMES</a>]</span>:
 Provides a mechanism for declaring multilingual descriptions, and alternate
-names and symbols for types and properties.<a href="#section-1-5.2.1" class="pilcrow">¶</a></p>
+names and symbols for types and properties.<a href="#section-1-6.2.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-1-5.3">
-          <p id="section-1-5.3.1"><em>JSON Structure: Symbols, Scientific Units, and Currencies</em> <span>[<a href="#JSTRUCT-UNITS" class="cite xref">JSTRUCT-UNITS</a>]</span>:
+        <li class="normal" id="section-1-6.3">
+          <p id="section-1-6.3.1"><em>JSON Structure: Symbols, Scientific Units, and Currencies</em> <span>[<a href="#JSTRUCT-UNITS" class="cite xref">JSTRUCT-UNITS</a>]</span>:
 Defines annotation keywords for specifying symbols, scientific units, and
-currency codes complementing type information.<a href="#section-1-5.3.1" class="pilcrow">¶</a></p>
+currency codes complementing type information.<a href="#section-1-6.3.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-1-5.4">
-          <p id="section-1-5.4.1"><em>JSON Structure: Validation</em> <span>[<a href="#JSTRUCT-VALIDATION" class="cite xref">JSTRUCT-VALIDATION</a>]</span>: Specifies extensions to
+        <li class="normal" id="section-1-6.4">
+          <p id="section-1-6.4.1"><em>JSON Structure: Validation</em> <span>[<a href="#JSTRUCT-VALIDATION" class="cite xref">JSTRUCT-VALIDATION</a>]</span>: Specifies extensions to
 the core schema language for declaring validation rules for JSON data that
-have no structural impact on the schema.<a href="#section-1-5.4.1" class="pilcrow">¶</a></p>
+have no structural impact on the schema.<a href="#section-1-6.4.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-1-5.5">
-          <p id="section-1-5.5.1"><em>JSON Structure: Composition</em> <span>[<a href="#JSTRUCT-COMPOSITION" class="cite xref">JSTRUCT-COMPOSITION</a>]</span>: Defines a set of
-conditional composition rules for evaluating schemas.<a href="#section-1-5.5.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="section-1-6.5">
+          <p id="section-1-6.5.1"><em>JSON Structure: Composition</em> <span>[<a href="#JSTRUCT-COMPOSITION" class="cite xref">JSTRUCT-COMPOSITION</a>]</span>: Defines a set of
+conditional composition rules for evaluating schemas.<a href="#section-1-6.5.1" class="pilcrow">¶</a></p>
 </li>
-        <li class="normal" id="section-1-5.6">
-          <p id="section-1-5.6.1"><em>JSON Structure: Relations</em> <span>[<a href="#JSTRUCT-RELATIONS" class="cite xref">JSTRUCT-RELATIONS</a>]</span>: Declares identity
-constraints and inter-type relationships for objects and tuples.<a href="#section-1-5.6.1" class="pilcrow">¶</a></p>
+        <li class="normal" id="section-1-6.6">
+          <p id="section-1-6.6.1"><em>JSON Structure: Relations</em> <span>[<a href="#JSTRUCT-RELATIONS" class="cite xref">JSTRUCT-RELATIONS</a>]</span>: Declares identity
+constraints and inter-type relationships for objects and tuples.<a href="#section-1-6.6.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-1-6">These extension specifications are enabled by the extensibility
+<p id="section-1-7">These extension specifications are enabled by the extensibility
 (<a href="#extensions-and-add-ins" class="auto internal xref">Section 3.10</a>) features and can be applied to meta-schemas,
-schemas, and JSON document instances.<a href="#section-1-6" class="pilcrow">¶</a></p>
+schemas, and JSON document instances.<a href="#section-1-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="conventions">
@@ -4046,6 +4051,10 @@ registry.<a href="#section-9-2" class="pilcrow">¶</a></p>
 <dt id="JSTRUCT-IMPORT">[JSTRUCT-IMPORT]</dt>
         <dd>
 <span class="refAuthor">Vasters, C.</span>, <span class="refTitle">"JSON Structure Import"</span>, <span>n.d.</span>, <span>&lt;<a href="https://json-structure.github.io/import">https://json-structure.github.io/import</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="JSTRUCT-PRIMER">[JSTRUCT-PRIMER]</dt>
+        <dd>
+<span class="refTitle">"JSON Structure Primer"</span>, <span>n.d.</span>, <span>&lt;<a href="https://github.com/json-structure/primer-and-samples/blob/main/json-structure-primer.md">https://github.com/json-structure/primer-and-samples/blob/main/json-structure-primer.md</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="JSTRUCT-RELATIONS">[JSTRUCT-RELATIONS]</dt>
         <dd>
