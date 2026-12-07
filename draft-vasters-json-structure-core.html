@@ -3625,8 +3625,10 @@ set of add-in names that are applied to the schema for the document.<a href="#se
 use in any type declaration or as the type of a schema element. Abstract types
 are used as base types for extension via <code>$extends</code> or as add-in types via
 <code>$addins</code>.<a href="#section-3.10.1-1" class="pilcrow">¶</a></p>
-<p id="section-3.10.1-2">Abstract types implicitly permit additional properties (<code>additionalProperties</code>
-is always <code>true</code>).<a href="#section-3.10.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.10.1-2">Abstract types are open to extension, not to instance values. They <span class="bcp14">MUST</span> omit
+<code>additionalProperties</code>. This openness is not an inherited <code>true</code> constraint:
+a concrete extending type <span class="bcp14">MAY</span> be closed after inherited and local properties
+have been merged.<a href="#section-3.10.1-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.10.1-3.1">
               <p id="section-3.10.1-3.1.1"><strong>Value</strong>: A boolean (<code>true</code> or <code>false</code>).<a href="#section-3.10.1-3.1.1" class="pilcrow">¶</a></p>
@@ -3643,8 +3645,8 @@ is always <code>true</code>).<a href="#section-3.10.1-2" class="pilcrow">¶</a><
 referenced via <code>$ref</code>.<a href="#section-3.10.1-3.2.2.2.1" class="pilcrow">¶</a></p>
 </li>
                 <li class="normal" id="section-3.10.1-3.2.2.3">
-                  <p id="section-3.10.1-3.2.2.3.1">The <code>additionalProperties</code> keyword <span class="bcp14">MUST NOT</span> be used on abstract types (its
-value is implicitly <code>true</code>).<a href="#section-3.10.1-3.2.2.3.1" class="pilcrow">¶</a></p>
+                  <p id="section-3.10.1-3.2.2.3.1">The <code>additionalProperties</code> keyword <span class="bcp14">MUST NOT</span> be used on a type whose
+<code>abstract</code> value is <code>true</code>.<a href="#section-3.10.1-3.2.2.3.1" class="pilcrow">¶</a></p>
 </li>
                 <li class="normal" id="section-3.10.1-3.2.2.4">
                   <p id="section-3.10.1-3.2.2.4.1">Abstract types <span class="bcp14">MAY</span> extend other abstract types via <code>$extends</code>.<a href="#section-3.10.1-3.2.2.4.1" class="pilcrow">¶</a></p>
