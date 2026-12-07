@@ -3006,25 +3006,33 @@ matching type in the union.<a href="#section-3.5.1-1.4.1" class="pilcrow">¶</a>
 <p id="section-3.5.1-4">A facet <span class="bcp14">MUST NOT</span> be interpreted under whichever heterogeneous branch happens
 to match an instance. Where its applicability is ambiguous, annotate reusable
 branch types instead. This rule does not permit <code>enum</code> on a union.<a href="#section-3.5.1-4" class="pilcrow">¶</a></p>
-<p id="section-3.5.1-5"><strong>Examples:</strong><a href="#section-3.5.1-5" class="pilcrow">¶</a></p>
-<p id="section-3.5.1-6">Union of a string and a compound type:<a href="#section-3.5.1-6" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.5.1-7">
+<p id="section-3.5.1-5">A union containing exactly one non-null member type and <code>null</code>, after resolving
+references and expanding unions, <span class="bcp14">MAY</span> carry facets applicable to that non-null
+type. The facets apply only to non-null values; <code>null</code> retains its ordinary
+meaning. The exception does not extend to a second non-null branch, change
+structural keyword rules, or activate an optional feature.<a href="#section-3.5.1-5" class="pilcrow">¶</a></p>
+<p id="section-3.5.1-6">For example, a numeric unit annotation may apply to <code>["double", "null"]</code>.
+It cannot apply to <code>["double", "string", "null"]</code>; separately annotated
+reusable branch types are required in that case.<a href="#section-3.5.1-6" class="pilcrow">¶</a></p>
+<p id="section-3.5.1-7"><strong>Examples:</strong><a href="#section-3.5.1-7" class="pilcrow">¶</a></p>
+<p id="section-3.5.1-8">Union of a string and a compound type:<a href="#section-3.5.1-8" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.5.1-9">
 <pre>
 {
   "type": ["string", { "$ref": "#/definitions/Namespace/TypeName" } ]
 }
-</pre><a href="#section-3.5.1-7" class="pilcrow">¶</a>
+</pre><a href="#section-3.5.1-9" class="pilcrow">¶</a>
 </div>
-<p id="section-3.5.1-8">Union of a string and an <code>int32</code>:<a href="#section-3.5.1-8" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.5.1-9">
+<p id="section-3.5.1-10">Union of a string and an <code>int32</code>:<a href="#section-3.5.1-10" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.5.1-11">
 <pre>
 {
   "type": ["string", "int32"]
 }
-</pre><a href="#section-3.5.1-9" class="pilcrow">¶</a>
+</pre><a href="#section-3.5.1-11" class="pilcrow">¶</a>
 </div>
-<p id="section-3.5.1-10">A valid union of a string and a <code>map</code> of strings:<a href="#section-3.5.1-10" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.5.1-11">
+<p id="section-3.5.1-12">A valid union of a string and a <code>map</code> of strings:<a href="#section-3.5.1-12" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.5.1-13">
 <pre>
 {
   "type": ["string", { "$ref": "#/definitions/StringMap" }],
@@ -3032,15 +3040,15 @@ branch types instead. This rule does not permit <code>enum</code> on a union.<a 
     "StringMap": { "type": "map", "values": { "type": "string" } }
   }
 }
-</pre><a href="#section-3.5.1-11" class="pilcrow">¶</a>
+</pre><a href="#section-3.5.1-13" class="pilcrow">¶</a>
 </div>
-<p id="section-3.5.1-12">An inline definition of a compound type in a union is NOT permitted:<a href="#section-3.5.1-12" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.5.1-13">
+<p id="section-3.5.1-14">An inline definition of a compound type in a union is NOT permitted:<a href="#section-3.5.1-14" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.5.1-15">
 <pre>
 {
   "type": ["string", { "type": "object", "properties": { "name": { "type": "string" } } } ]
 }
-</pre><a href="#section-3.5.1-13" class="pilcrow">¶</a>
+</pre><a href="#section-3.5.1-15" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
