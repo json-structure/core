@@ -1149,6 +1149,27 @@ specification.
   one type in the union, the JSON node MUST be considered to be of the first
   matching type in the union.
 
+Annotations are not prohibited merely because `type` is a union:
+
+| Annotation | Applicability |
+|---|---|
+| Whole-member documentation, such as `description` and `examples` | Describes the union as a whole. |
+| Type-specific facets or representations | MUST have an unambiguous eligible branch under the keyword's rules. |
+
+A facet MUST NOT be interpreted under whichever heterogeneous branch happens
+to match an instance. Where its applicability is ambiguous, annotate reusable
+branch types instead. This rule does not permit `enum` on a union.
+
+A union containing exactly one non-null member type and `null`, after resolving
+references and expanding unions, MAY carry facets applicable to that non-null
+type. The facets apply only to non-null values; `null` retains its ordinary
+meaning. The exception does not extend to a second non-null branch, change
+structural keyword rules, or activate an optional feature.
+
+For example, a numeric unit annotation may apply to `["double", "null"]`.
+It cannot apply to `["double", "string", "null"]`; separately annotated
+reusable branch types are required in that case.
+
 **Examples:**
 
 Union of a string and a compound type:
@@ -1171,7 +1192,10 @@ A valid union of a string and a `map` of strings:
 
 ~~~ json
 {
-  "type": ["string", { "type": "map", "values": { "type": "string" } } ]
+  "type": ["string", { "$ref": "#/definitions/StringMap" }],
+  "definitions": {
+    "StringMap": { "type": "map", "values": { "type": "string" } }
+  }
 }
 ~~~
 
