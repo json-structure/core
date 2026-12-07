@@ -33,6 +33,9 @@ normative:
   RFC8259:
   RFC8949:
 informative:
+  JSTRUCT-PRIMER:
+    title: "JSON Structure Primer"
+    target: https://github.com/json-structure/primer-and-samples/blob/main/json-structure-primer.md
   RFC1950:
   RFC1951:
   RFC1952:
@@ -91,6 +94,12 @@ top. The core language is a data-definition language.
 The "Validation" and "Conditional Composition" extension specifications add
 rules that allow for complex pattern matching of _JSON Structure_ documents
 against JSON data for document validation purposes.
+
+JSON Structure prioritizes declared types and mappings to programming and
+database constructs. JSON Schema provides general constraints on JSON
+instances and remains appropriate where its validation vocabulary is the
+contract. Similar syntax does not imply interchangeable schemas. The primer
+{{JSTRUCT-PRIMER}} compares the models and their intended uses.
 
 Complementing _JSON Structure_ are a set of extension specifications that extend
 the core schema language with additional, OPTIONAL features:
