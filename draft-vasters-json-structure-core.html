@@ -2458,20 +2458,24 @@ example, the following JSON node is a valid instance of the <code>MyChoice</code
 <p id="section-3.2.3.7.2-2">This is expressed by using the <code>$extends</code> (<a href="#extends-keyword" class="auto internal xref">Section 3.10.2</a>) keyword in the
 <code>choice</code> declaration. The <code>$extends</code> keyword <span class="bcp14">MUST</span> refer to a schema that defines
 the base type and the base type <span class="bcp14">MUST</span> be abstract.<a href="#section-3.2.3.7.2-2" class="pilcrow">¶</a></p>
-<p id="section-3.2.3.7.2-3">If <code>$extends</code> is present, the <code>selector</code> property declares the name of the
-injected property that acts as the selector for the inline union. The
-type of the selector property is <code>string</code>. The selector property <span class="bcp14">MAY</span>
-shadow a property of the base type; in this case, the base type property
-<span class="bcp14">MUST</span> be of type <code>string</code>.<a href="#section-3.2.3.7.2-3" class="pilcrow">¶</a></p>
-<p id="section-3.2.3.7.2-4">The selector is defined as a property of the base type and the value of the
-selector property <span class="bcp14">MUST</span> be a string that matches the name of one of the
-options in the <code>choices</code> map.<a href="#section-3.2.3.7.2-4" class="pilcrow">¶</a></p>
-<p id="section-3.2.3.7.2-5">Example:<a href="#section-3.2.3.7.2-5" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.2.3.7.2-6">
+<p id="section-3.2.3.7.2-3">For an inline union, <code>$extends</code> names one or more abstract object bases.
+Every choice <span class="bcp14">MUST</span> resolve to a concrete object that explicitly extends those
+bases. This does not make a base usable as a value type.<a href="#section-3.2.3.7.2-3" class="pilcrow">¶</a></p>
+<p id="section-3.2.3.7.2-4">The <code>selector</code> names a required string property injected into each selected
+object, with its value constrained to that choice's key. An existing property
+of that name <span class="bcp14">MUST</span> be a string and its constraints <span class="bcp14">MUST</span> admit the key.
+This discriminant refinement is the only permitted inherited-property
+refinement; it is not general property overriding.<a href="#section-3.2.3.7.2-4" class="pilcrow">¶</a></p>
+<p id="section-3.2.3.7.2-5">Injection occurs after inheritance and before closure, property-count,
+required-property, and dependency checks. The injected property is known to
+those checks, so an alternative <span class="bcp14">MAY</span> use <code>additionalProperties: false</code>.<a href="#section-3.2.3.7.2-5" class="pilcrow">¶</a></p>
+<p id="section-3.2.3.7.2-6">Example:<a href="#section-3.2.3.7.2-6" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.2.3.7.2-7">
 <pre>
 {
   "$schema": "https://json-structure.org/meta/core/v0/#",
   "$id": "https://schemas.vasters.com/TypeName",
+  "name": "AddressChoice",
   "type": "choice",
   "$extends": "#/definitions/Address",
   "selector": "addressType",
@@ -2492,6 +2496,7 @@ options in the <code>choices</code> map.<a href="#section-3.2.3.7.2-4" class="pi
     "StreetAddress": {
       "type": "object",
       "$extends": "#/definitions/Address",
+      "additionalProperties": false,
       "properties": {
           "street": { "type": "string" }
       }
@@ -2499,17 +2504,18 @@ options in the <code>choices</code> map.<a href="#section-3.2.3.7.2-4" class="pi
     "PostOfficeBoxAddress": {
       "type": "object",
       "$extends": "#/definitions/Address",
+      "additionalProperties": false,
       "properties": {
           "poBox": { "type": "string" }
       }
     }
   }
 }
-</pre><a href="#section-3.2.3.7.2-6" class="pilcrow">¶</a>
+</pre><a href="#section-3.2.3.7.2-7" class="pilcrow">¶</a>
 </div>
-<p id="section-3.2.3.7.2-7">The JSON node described by the schema above is an inline union. This
-example shows a JSON node that is a street address:<a href="#section-3.2.3.7.2-7" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.2.3.7.2-8">
+<p id="section-3.2.3.7.2-8">The JSON node described by the schema above is an inline union. This
+example shows a JSON node that is a street address:<a href="#section-3.2.3.7.2-8" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.2.3.7.2-9">
 <pre>
 {
   "addressType": "StreetAddress",
@@ -2518,10 +2524,10 @@ example shows a JSON node that is a street address:<a href="#section-3.2.3.7.2-7
   "state": "WA",
   "zip": "98101"
 }
-</pre><a href="#section-3.2.3.7.2-8" class="pilcrow">¶</a>
+</pre><a href="#section-3.2.3.7.2-9" class="pilcrow">¶</a>
 </div>
-<p id="section-3.2.3.7.2-9">This example shows a JSON node that is a post office box address:<a href="#section-3.2.3.7.2-9" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.2.3.7.2-10">
+<p id="section-3.2.3.7.2-10">This example shows a JSON node that is a post office box address:<a href="#section-3.2.3.7.2-10" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.2.3.7.2-11">
 <pre>
 {
   "addressType": "PostOfficeBoxAddress",
@@ -2530,7 +2536,7 @@ example shows a JSON node that is a street address:<a href="#section-3.2.3.7.2-7
   "state": "WA",
   "zip": "98101"
 }
-</pre><a href="#section-3.2.3.7.2-10" class="pilcrow">¶</a>
+</pre><a href="#section-3.2.3.7.2-11" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -3676,7 +3682,7 @@ abstract types.<a href="#section-3.10.2-3.1.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.10.2-3.2.2.1">
                   <p id="section-3.10.2-3.2.2.1.1">The <code>$extends</code> keyword <span class="bcp14">MUST</span> only be used in schemas of type <code>object</code> and
-<code>tuple</code>.<a href="#section-3.10.2-3.2.2.1.1" class="pilcrow">¶</a></p>
+<code>tuple</code>, or on an inline <code>choice</code> as specified in <a href="#inline-unions" class="auto internal xref">Section 3.2.3.7.2</a>.<a href="#section-3.10.2-3.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
                 <li class="normal" id="section-3.10.2-3.2.2.2">
                   <p id="section-3.10.2-3.2.2.2.1">The value of <code>$extends</code> <span class="bcp14">MUST</span> be a valid JSON Pointer or an array of valid
