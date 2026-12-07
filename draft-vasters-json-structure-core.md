@@ -731,15 +731,19 @@ This is expressed by using the `$extends` ({{extends-keyword}}) keyword in the
 `choice` declaration. The `$extends` keyword MUST refer to a schema that defines
 the base type and the base type MUST be abstract.
 
-If `$extends` is present, the `selector` property declares the name of the
-injected property that acts as the selector for the inline union. The
-type of the selector property is `string`. The selector property MAY
-shadow a property of the base type; in this case, the base type property
-MUST be of type `string`.
+For an inline union, `$extends` names one or more abstract object bases.
+Every choice MUST resolve to a concrete object that explicitly extends those
+bases. This does not make a base usable as a value type.
 
-The selector is defined as a property of the base type and the value of the
-selector property MUST be a string that matches the name of one of the
-options in the `choices` map.
+The `selector` names a required string property injected into each selected
+object, with its value constrained to that choice's key. An existing property
+of that name MUST be a string and its constraints MUST admit the key.
+This discriminant refinement is the only permitted inherited-property
+refinement; it is not general property overriding.
+
+Injection occurs after inheritance and before closure, property-count,
+required-property, and dependency checks. The injected property is known to
+those checks, so an alternative MAY use `additionalProperties: false`.
 
 Example:
 
@@ -747,6 +751,7 @@ Example:
 {
   "$schema": "https://json-structure.org/meta/core/v0/#",
   "$id": "https://schemas.vasters.com/TypeName",
+  "name": "AddressChoice",
   "type": "choice",
   "$extends": "#/definitions/Address",
   "selector": "addressType",
@@ -767,6 +772,7 @@ Example:
     "StreetAddress": {
       "type": "object",
       "$extends": "#/definitions/Address",
+      "additionalProperties": false,
       "properties": {
           "street": { "type": "string" }
       }
@@ -774,6 +780,7 @@ Example:
     "PostOfficeBoxAddress": {
       "type": "object",
       "$extends": "#/definitions/Address",
+      "additionalProperties": false,
       "properties": {
           "poBox": { "type": "string" }
       }
@@ -1702,7 +1709,7 @@ document.
   abstract types.
 - **Rules**:
   - The `$extends` keyword MUST only be used in schemas of type `object` and
-    `tuple`.
+    `tuple`, or on an inline `choice` as specified in {{inline-unions}}.
   - The value of `$extends` MUST be a valid JSON Pointer or an array of valid
     JSON Pointers that point to abstract types within the same document.
   - The extending type MUST merge the abstract type's properties and constraints
