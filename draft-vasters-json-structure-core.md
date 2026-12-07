@@ -5,7 +5,7 @@ category: std
 docname: draft-vasters-json-structure-core-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-06-09
+date: 2026-12-06
 consensus: true
 v: 4
 area: Web and Internet Transport
@@ -1468,7 +1468,7 @@ The permitted values for `contentEncoding` are defined in {{RFC4648}}:
 ~~~ json
 {
   "type": "binary",
-  "encoding": "base64"
+  "contentEncoding": "base64"
 }
 ~~~
 
@@ -1493,8 +1493,8 @@ The permitted values for `contentCompression` are:
 ~~~ json
 {
   "type": "binary",
-  "encoding": "base64",
-  "compression": "gzip"
+  "contentEncoding": "base64",
+  "contentCompression": "gzip"
 }
 ~~~
 
@@ -1511,8 +1511,8 @@ The value of `contentMediaType` MUST be a valid media type as defined in
 ~~~ json
 {
   "type": "binary",
-  "encoding": "base64",
-  "mediaType": "image/png"
+  "contentEncoding": "base64",
+  "contentMediaType": "image/png"
 }
 ~~~
 
