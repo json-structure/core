@@ -1402,7 +1402,9 @@ the core schema language with additional, <span class="bcp14">OPTIONAL</span> fe
 <ul class="normal">
 <li class="normal" id="section-1-5.1">
           <p id="section-1-5.1.1"><em>JSON Structure: Import</em> <span>[<a href="#JSTRUCT-IMPORT" class="cite xref">JSTRUCT-IMPORT</a>]</span>: Defines a mechanism for importing
-external schemas and definitions into a schema document.<a href="#section-1-5.1.1" class="pilcrow">¶</a></p>
+external schemas and definitions into a schema document. The <em>effective
+document</em> is the document as seen after its imports have been resolved.
+Imported definitions retain their identity and namespace.<a href="#section-1-5.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-1-5.2">
           <p id="section-1-5.2.1"><em>JSON Structure: Alternate Names and Descriptions</em> <span>[<a href="#JSTRUCT-ALTNAMES" class="cite xref">JSTRUCT-ALTNAMES</a>]</span>:
@@ -3597,16 +3599,14 @@ might be applied to any <em>StreetAddress</em> types in a document:<a href="#sec
 definitions of add-in types are not part of the main schema by default, but are
 injected into the designated schema type when the document author chooses to use
 them.<a href="#section-3.10-7" class="pilcrow">¶</a></p>
-<p id="section-3.10-8">Add-in types are advertised in the schema document through the <code>$offers</code>
-keyword, which is a map that defines add-in names for add-in schema definitions
-that resolve in its effective definitions after imports.<a href="#section-3.10-8" class="pilcrow">¶</a></p>
-<p id="section-3.10-9">An imported document's root offers remain available through the reachable
-import graph <span>[<a href="#JSTRUCT-IMPORT" class="cite xref">JSTRUCT-IMPORT</a>]</span>, including transitive imports. Their definitions
-and target types retain the imported document's identity and namespace.
-A processor <span class="bcp14">MUST</span> resolve this graph rather than assume a global list of
-feature names. Repeated advertisements of the same resolved definitions are
-equivalent; advertisements of different definitions under one name are a
-conflict and <span class="bcp14">MUST</span> be rejected.<a href="#section-3.10-9" class="pilcrow">¶</a></p>
+<p id="section-3.10-8">A schema advertises add-ins by name in its root <code>$offers</code> map. A processor <span class="bcp14">MUST</span>
+look for offers in the schema and in each document it imports, directly or
+indirectly. For each offer, the processor resolves the pointers in the effective
+document of the schema that advertises it.<a href="#section-3.10-8" class="pilcrow">¶</a></p>
+<p id="section-3.10-9">If two offers use the same name and resolve to the same set of add-in
+definitions, they count as one offer. If they use the same name but resolve to
+different sets of definitions, the processor <span class="bcp14">MUST</span> reject the conflict. Identical
+pointer strings in different documents need not identify the same definition.<a href="#section-3.10-9" class="pilcrow">¶</a></p>
 <p id="section-3.10-10">Add-ins are applied to a schema by referencing the add-in name in the <code>$uses</code>
 keyword that is available only in instance documents. The <code>$uses</code> keyword is a
 set of add-in names that are applied to the schema for the document.<a href="#section-3.10-10" class="pilcrow">¶</a></p>
