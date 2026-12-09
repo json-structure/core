@@ -1389,9 +1389,14 @@ specific value. The `const` keyword MUST appear only in schemas with a primitive
 
 ### The `enum` Keyword {#enum-keyword}
 
-Constrains a schema to match one of a specific set of values. The `enum` keyword
-MUST appear only in schemas with a primitive `type`, and all values in the enum
-array MUST match that type. Values MUST be unique.
+The `enum` keyword lists values of a primitive `type`. Each entry MUST match
+that type, except that the empty object `{}` MAY appear once as a marker.
+Listed values MUST be unique.
+
+Without the marker, an instance value MUST match a listed value. With the
+marker, the listed values are known values, but other values of the declared
+type are also permitted. The marker is not an instance value and does not
+relax any other constraint.
 
 **Example**:
 
@@ -1403,6 +1408,9 @@ array MUST match that type. Values MUST be unique.
 ~~~
 
 It is NOT permitted to use `enum` in conjunction with a type union in `type`.
+
+For example, `"enum": ["fast", "slow", {}]` on a `string` also permits
+`"medium"`. Without `{}`, only `"fast"` and `"slow"` are permitted.
 
 ### The `additionalProperties` Keyword {#additionalproperties-keyword}
 
