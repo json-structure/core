@@ -3345,19 +3345,24 @@ constraints on types.<a href="#section-3.8-1" class="pilcrow">¶</a></p>
           <h4 id="name-the-maxlength-keyword">
 <a href="#section-3.8.1" class="section-number selfRef">3.8.1. </a><a href="#name-the-maxlength-keyword" class="section-name selfRef">The <code>maxLength</code> Keyword</a>
           </h4>
-<p id="section-3.8.1-1">Specifies the maximum allowed length for a string. The <code>maxLength</code> keyword <span class="bcp14">MUST</span>
-be used only with <code>string</code> types, and the string’s length <span class="bcp14">MUST</span> not exceed this
-value.<a href="#section-3.8.1-1" class="pilcrow">¶</a></p>
-<p id="section-3.8.1-2">The purpose of <code>maxLength</code> is to provide a known storage constraint on the
-maximum length of a string. The value <span class="bcp14">MAY</span> be used for validation.<a href="#section-3.8.1-2" class="pilcrow">¶</a></p>
-<p id="section-3.8.1-3"><strong>Example</strong>:<a href="#section-3.8.1-3" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.8.1-4">
+<p id="section-3.8.1-1">Specifies a non-negative integer bound on the number of Unicode scalar values
+in a decoded <code>string</code>. The count is not a byte count, a UTF-16 code-unit count,
+a grapheme-cluster count, or the length of JSON escape text. For example,
+<code>"\uD83D\uDE00"</code> counts as one scalar value and <code>"e\u0301"</code> as two.<a href="#section-3.8.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.8.1-2">JSON Structure strings <span class="bcp14">MUST</span> consist of Unicode scalar values; an unpaired
+surrogate after decoding is invalid. Processors <span class="bcp14">MUST NOT</span> normalize strings
+before counting. The Validation extension's <code>minLength</code> uses the same count.<a href="#section-3.8.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.8.1-3"><code>maxLength</code> applies to <code>string</code>, including the nullable case in <a href="#unions" class="auto internal xref">Section 3.5.1</a>,
+and validation <span class="bcp14">MUST</span> reject a non-null value exceeding the bound. It also
+declares a storage constraint; it is not merely an optional validation hint.<a href="#section-3.8.1-3" class="pilcrow">¶</a></p>
+<p id="section-3.8.1-4"><strong>Example</strong>:<a href="#section-3.8.1-4" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.8.1-5">
 <pre>
 {
   "type": "string",
   "maxLength": 255
 }
-</pre><a href="#section-3.8.1-4" class="pilcrow">¶</a>
+</pre><a href="#section-3.8.1-5" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
