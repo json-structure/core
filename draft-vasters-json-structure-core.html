@@ -3094,8 +3094,30 @@ its instance root, which <span class="bcp14">MAY</span> be an array or any other
 <code>[A-Za-z_][A-Za-z0-9_]*</code>. They <span class="bcp14">MUST</span> begin with a letter or underscore and <span class="bcp14">MAY</span>
 contain letters, digits, and underscores. Keys and type names are
 case-sensitive.<a href="#section-3.6-1" class="pilcrow">¶</a></p>
-<p id="section-3.6-2">If names need to contain characters outside of this range, consider using the
-<span>[<a href="#JSTRUCT-ALTNAMES" class="cite xref">JSTRUCT-ALTNAMES</a>]</span> extension specification to define those.<a href="#section-3.6-2" class="pilcrow">¶</a></p>
+<p id="section-3.6-2">Some JSON specifications prefix special property names with <code>$</code> or <code>@</code> to
+distinguish them from ordinary properties. Neither prefix is permitted in an
+identifier. To represent these or other names outside the permitted range,
+declare a conforming property name and give its JSON spelling using the <code>json</code>
+purpose of <code>altnames</code> <span>[<a href="#JSTRUCT-ALTNAMES" class="cite xref">JSTRUCT-ALTNAMES</a>]</span>.<a href="#section-3.6-2" class="pilcrow">¶</a></p>
+<p id="section-3.6-3">For example, with <code>JSONStructureAlternateNames</code> enabled:<a href="#section-3.6-3" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.6-4">
+<pre>
+{
+  "type": "object",
+  "properties": {
+    "typeTag": { "type": "string", "altnames": { "json": "$type" } }
+  },
+  "required": ["typeTag"]
+}
+</pre><a href="#section-3.6-4" class="pilcrow">¶</a>
+</div>
+<p id="section-3.6-5">Here, <code>required</code> names the declared property <code>typeTag</code>. Its key in a JSON
+instance is <code>$type</code>, as in <code>{"$type": "example"}</code>.<a href="#section-3.6-5" class="pilcrow">¶</a></p>
+<p id="section-3.6-6">The Core meta-schema uses the same convention for its own keywords. It
+declares <code>schema</code> with <code>"altnames": {"json": "$schema"}</code> and lists <code>schema</code>
+in <code>required</code>. To describe itself without depending on an extension profile,
+it offers and selects <code>JSONStructureKeywordNames</code>, which permits only the
+<code>json</code> purpose of <code>altnames</code> on property declarations.<a href="#section-3.6-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="structural-keywords">
