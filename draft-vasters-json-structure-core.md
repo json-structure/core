@@ -1656,9 +1656,9 @@ definitions, they count as one offer. If they use the same name but resolve to
 different sets of definitions, the processor MUST reject the conflict. Identical
 pointer strings in different documents need not identify the same definition.
 
-Add-ins are applied to a schema by referencing the add-in name in the `$uses`
-keyword at the document root. A schema is itself an instance of its meta-schema,
-so it MAY select features offered by that parent in the same way.
+An instance document selects an add-in offered by its schema by naming it in
+`$uses` at the document root. A schema document is itself an instance of its
+meta-schema and MAY use `$uses` to select an add-in offered by that meta-schema.
 
 ~~~ json
 {
@@ -1699,9 +1699,10 @@ have been merged.
 The `$extends` keyword merges all properties from one or more abstract base
 types into the extending type.
 
-An abstract type selected as an add-in MAY extend a concrete target. Its
-properties augment that target in the effective model for the selected document;
-they do not create a separately assignable subtype.
+A type declared with `abstract: true` and selected through `$uses` as an add-in
+MAY use `$extends` to target a concrete type. For that instance document,
+validation uses the target type with the add-in's properties, not a separately
+assignable subtype. The target declaration in the source schema is unchanged.
 
 - **Value**: A JSON Pointer to an abstract type, or an array of JSON Pointers to
   abstract types.
@@ -1737,8 +1738,7 @@ add-in schema definitions.
 ### The `$uses` Keyword {#uses-keyword}
 
 The `$uses` keyword selects add-ins for the current document. It MUST occur
-only at the root metadata position. The same spelling inside data does not
-activate a feature.
+only at the root metadata position.
 
 - **Value**: A set of add-in names or JSON Pointers to add-in schema definitions
   in the same meta-schema document.
@@ -1766,6 +1766,48 @@ offer with the same name.
 Effective-model construction MUST NOT modify the source document or a shared
 cached model. Feature contributions are additions, not instance data:
 validation MUST NOT silently add declared properties to an instance.
+
+For example, the Base meta-schema offers `JSONStructureUnits`. The following
+schema selects that feature so it can declare `unit` on `mass`. In turn, the
+schema offers `Audit` to its own instances:
+
+~~~ json
+{
+  "$schema": "https://json-structure.org/meta/base/v0/#",
+  "$id": "https://example.org/Measurement",
+  "name": "Measurement",
+  "$uses": ["JSONStructureUnits"],
+  "$root": "#/definitions/Reading",
+  "$offers": { "Audit": "#/definitions/Audit" },
+  "definitions": {
+    "Reading": {
+      "type": "object",
+      "properties": { "mass": { "type": "double", "unit": "kg" } },
+      "additionalProperties": false
+    },
+    "Audit": {
+      "type": "object",
+      "abstract": true,
+      "$extends": "#/definitions/Reading",
+      "properties": { "recordedBy": { "type": "string" } }
+    }
+  }
+}
+~~~
+
+Without `$uses`, the instance `{"$schema":"https://example.org/Measurement",
+"mass":2}` is valid, but adding `recordedBy` would violate the closed `Reading`
+type. Selecting `Audit` makes `recordedBy` a declared property of `Reading`
+for this instance:
+
+~~~ json
+{
+  "$schema": "https://example.org/Measurement",
+  "$uses": ["Audit"],
+  "mass": 2,
+  "recordedBy": "lab"
+}
+~~~
 
 # Reserved Keywords {#reserved-keywords}
 
