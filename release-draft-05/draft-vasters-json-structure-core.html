@@ -3287,19 +3287,25 @@ specific value. The <code>const</code> keyword <span class="bcp14">MUST</span> a
           <h4 id="name-the-enum-keyword">
 <a href="#section-3.7.7" class="section-number selfRef">3.7.7. </a><a href="#name-the-enum-keyword" class="section-name selfRef">The <code>enum</code> Keyword</a>
           </h4>
-<p id="section-3.7.7-1">Constrains a schema to match one of a specific set of values. The <code>enum</code> keyword
-<span class="bcp14">MUST</span> appear only in schemas with a primitive <code>type</code>, and all values in the enum
-array <span class="bcp14">MUST</span> match that type. Values <span class="bcp14">MUST</span> be unique.<a href="#section-3.7.7-1" class="pilcrow">¶</a></p>
-<p id="section-3.7.7-2"><strong>Example</strong>:<a href="#section-3.7.7-2" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.7.7-3">
+<p id="section-3.7.7-1">The <code>enum</code> keyword lists values of a primitive <code>type</code>. Each entry <span class="bcp14">MUST</span> match
+that type, except that the empty object <code>{}</code> <span class="bcp14">MAY</span> appear once as a marker.
+Listed values <span class="bcp14">MUST</span> be unique.<a href="#section-3.7.7-1" class="pilcrow">¶</a></p>
+<p id="section-3.7.7-2">Without the marker, an instance value <span class="bcp14">MUST</span> match a listed value. With the
+marker, the listed values are known values, but other values of the declared
+type are also permitted. The marker is not an instance value and does not
+relax any other constraint.<a href="#section-3.7.7-2" class="pilcrow">¶</a></p>
+<p id="section-3.7.7-3"><strong>Example</strong>:<a href="#section-3.7.7-3" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.7.7-4">
 <pre>
 {
   "type": "string",
   "enum": ["value1", "value2", "value3"]
 }
-</pre><a href="#section-3.7.7-3" class="pilcrow">¶</a>
+</pre><a href="#section-3.7.7-4" class="pilcrow">¶</a>
 </div>
-<p id="section-3.7.7-4">It is NOT permitted to use <code>enum</code> in conjunction with a type union in <code>type</code>.<a href="#section-3.7.7-4" class="pilcrow">¶</a></p>
+<p id="section-3.7.7-5">It is NOT permitted to use <code>enum</code> in conjunction with a type union in <code>type</code>.<a href="#section-3.7.7-5" class="pilcrow">¶</a></p>
+<p id="section-3.7.7-6">For example, <code>"enum": ["fast", "slow", {}]</code> on a <code>string</code> also permits
+<code>"medium"</code>. Without <code>{}</code>, only <code>"fast"</code> and <code>"slow"</code> are permitted.<a href="#section-3.7.7-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="additionalproperties-keyword">
@@ -3407,19 +3413,24 @@ constraints on types.<a href="#section-3.8-1" class="pilcrow">¶</a></p>
           <h4 id="name-the-maxlength-keyword">
 <a href="#section-3.8.1" class="section-number selfRef">3.8.1. </a><a href="#name-the-maxlength-keyword" class="section-name selfRef">The <code>maxLength</code> Keyword</a>
           </h4>
-<p id="section-3.8.1-1">Specifies the maximum allowed length for a string. The <code>maxLength</code> keyword <span class="bcp14">MUST</span>
-be used only with <code>string</code> types, and the string’s length <span class="bcp14">MUST</span> not exceed this
-value.<a href="#section-3.8.1-1" class="pilcrow">¶</a></p>
-<p id="section-3.8.1-2">The purpose of <code>maxLength</code> is to provide a known storage constraint on the
-maximum length of a string. The value <span class="bcp14">MAY</span> be used for validation.<a href="#section-3.8.1-2" class="pilcrow">¶</a></p>
-<p id="section-3.8.1-3"><strong>Example</strong>:<a href="#section-3.8.1-3" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.8.1-4">
+<p id="section-3.8.1-1">Specifies a non-negative integer bound on the number of Unicode scalar values
+in a decoded <code>string</code>. The count is not a byte count, a UTF-16 code-unit count,
+a grapheme-cluster count, or the length of JSON escape text. For example,
+<code>"\uD83D\uDE00"</code> counts as one scalar value and <code>"e\u0301"</code> as two.<a href="#section-3.8.1-1" class="pilcrow">¶</a></p>
+<p id="section-3.8.1-2">JSON Structure strings <span class="bcp14">MUST</span> consist of Unicode scalar values; an unpaired
+surrogate after decoding is invalid. Processors <span class="bcp14">MUST NOT</span> normalize strings
+before counting. The Validation extension's <code>minLength</code> uses the same count.<a href="#section-3.8.1-2" class="pilcrow">¶</a></p>
+<p id="section-3.8.1-3"><code>maxLength</code> applies to <code>string</code>, including the nullable case in <a href="#unions" class="auto internal xref">Section 3.5.1</a>,
+and validation <span class="bcp14">MUST</span> reject a non-null value exceeding the bound. It also
+declares a storage constraint; it is not merely an optional validation hint.<a href="#section-3.8.1-3" class="pilcrow">¶</a></p>
+<p id="section-3.8.1-4"><strong>Example</strong>:<a href="#section-3.8.1-4" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.8.1-5">
 <pre>
 {
   "type": "string",
   "maxLength": 255
 }
-</pre><a href="#section-3.8.1-4" class="pilcrow">¶</a>
+</pre><a href="#section-3.8.1-5" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -3700,9 +3711,9 @@ in the effective document.<a href="#section-3.10-8" class="pilcrow">¶</a></p>
 definitions, they count as one offer. If they use the same name but resolve to
 different sets of definitions, the processor <span class="bcp14">MUST</span> reject the conflict. Identical
 pointer strings in different documents need not identify the same definition.<a href="#section-3.10-9" class="pilcrow">¶</a></p>
-<p id="section-3.10-10">Add-ins are applied to a schema by referencing the add-in name in the <code>$uses</code>
-keyword that is available only in instance documents. The <code>$uses</code> keyword is a
-set of add-in names that are applied to the schema for the document.<a href="#section-3.10-10" class="pilcrow">¶</a></p>
+<p id="section-3.10-10">An instance document selects an add-in offered by its schema by naming it in
+<code>$uses</code> at the document root. A schema document is itself an instance of its
+meta-schema and <span class="bcp14">MAY</span> use <code>$uses</code> to select an add-in offered by that meta-schema.<a href="#section-3.10-10" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-3.10-11">
 <pre>
 {
@@ -3723,8 +3734,8 @@ set of add-in names that are applied to the schema for the document.<a href="#se
           </h4>
 <p id="section-3.10.1-1">The <code>abstract</code> keyword declares a type as abstract. This prohibits its direct
 use in any type declaration or as the type of a schema element. Abstract types
-are used as base types for extension via <code>$extends</code> or as add-in types via
-<code>$addins</code>.<a href="#section-3.10.1-1" class="pilcrow">¶</a></p>
+are used as base types for extension via <code>$extends</code> or advertised as add-ins via
+<code>$offers</code>.<a href="#section-3.10.1-1" class="pilcrow">¶</a></p>
 <p id="section-3.10.1-2">Abstract types are open to extension, not to instance values. They <span class="bcp14">MUST</span> omit
 <code>additionalProperties</code>. This openness is not an inherited <code>true</code> constraint:
 a concrete extending type <span class="bcp14">MAY</span> be closed after inherited and local properties
@@ -3763,9 +3774,10 @@ referenced via <code>$ref</code>.<a href="#section-3.10.1-3.2.2.2.1" class="pilc
           </h4>
 <p id="section-3.10.2-1">The <code>$extends</code> keyword merges all properties from one or more abstract base
 types into the extending type.<a href="#section-3.10.2-1" class="pilcrow">¶</a></p>
-<p id="section-3.10.2-2">If the type using <code>$extends</code> is marked as <code>abstract</code> and referenced via
-<code>$addins</code>, the composite type <em>replaces</em> the base type in the type model of the
-document.<a href="#section-3.10.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.10.2-2">A type declared with <code>abstract: true</code> and selected through <code>$uses</code> as an add-in
+<span class="bcp14">MAY</span> use <code>$extends</code> to target a concrete type. For that instance document,
+validation uses the target type with the add-in's properties, not a separately
+assignable subtype. The target declaration in the source schema is unchanged.<a href="#section-3.10.2-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.10.2-3.1">
               <p id="section-3.10.2-3.1.1"><strong>Value</strong>: A JSON Pointer to an abstract type, or an array of JSON Pointers to
@@ -3780,7 +3792,8 @@ abstract types.<a href="#section-3.10.2-3.1.1" class="pilcrow">¶</a></p>
 </li>
                 <li class="normal" id="section-3.10.2-3.2.2.2">
                   <p id="section-3.10.2-3.2.2.2.1">The value of <code>$extends</code> <span class="bcp14">MUST</span> be a valid JSON Pointer or an array of valid
-JSON Pointers that point to abstract types within the same document.<a href="#section-3.10.2-3.2.2.2.1" class="pilcrow">¶</a></p>
+JSON Pointers that resolve in the effective document. Ordinary inheritance
+requires abstract bases; a selected add-in <span class="bcp14">MAY</span> target concrete types.<a href="#section-3.10.2-3.2.2.2.1" class="pilcrow">¶</a></p>
 </li>
                 <li class="normal" id="section-3.10.2-3.2.2.3">
                   <p id="section-3.10.2-3.2.2.3.1">The extending type <span class="bcp14">MUST</span> merge the abstract type's properties and constraints
@@ -3835,9 +3848,8 @@ at the same time.<a href="#section-3.10.3-2.2.2.2.1" class="pilcrow">¶</a></p>
           <h4 id="name-the-uses-keyword">
 <a href="#section-3.10.4" class="section-number selfRef">3.10.4. </a><a href="#name-the-uses-keyword" class="section-name selfRef">The <code>$uses</code> Keyword</a>
           </h4>
-<p id="section-3.10.4-1">The <code>$uses</code> keyword is used to apply add-in types to a schema <em>in an instance
-document</em> that references the schema. The keyword <span class="bcp14">MAY</span> be used in a meta-schema
-that references a parent schema.<a href="#section-3.10.4-1" class="pilcrow">¶</a></p>
+<p id="section-3.10.4-1">The <code>$uses</code> keyword selects add-ins for the current document. It <span class="bcp14">MUST</span> occur
+only at the root metadata position.<a href="#section-3.10.4-1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.10.4-2.1">
               <p id="section-3.10.4-2.1.1"><strong>Value</strong>: A set of add-in names or JSON Pointers to add-in schema definitions
@@ -3847,24 +3859,76 @@ in the same meta-schema document.<a href="#section-3.10.4-2.1.1" class="pilcrow"
               <p id="section-3.10.4-2.2.1"><strong>Rules</strong>:<a href="#section-3.10.4-2.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.10.4-2.2.2.1">
-                  <p id="section-3.10.4-2.2.2.1.1">The <code>$uses</code> keyword <span class="bcp14">MUST</span> only be used in instance documents.<a href="#section-3.10.4-2.2.2.1.1" class="pilcrow">¶</a></p>
+                  <p id="section-3.10.4-2.2.2.1.1">Names resolve against offers from the schema selected by <code>$schema</code>,
+including reachable imported providers.<a href="#section-3.10.4-2.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
                 <li class="normal" id="section-3.10.4-2.2.2.2">
-                  <p id="section-3.10.4-2.2.2.2.1">The value of <code>$uses</code> <span class="bcp14">MUST</span> be a set of strings that are either:<a href="#section-3.10.4-2.2.2.2.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-3.10.4-2.2.2.2.2.1">
-                      <p id="section-3.10.4-2.2.2.2.2.1.1">add-in names offered by the schema referenced by <code>$schema</code>, including
-its reachable imported providers, or<a href="#section-3.10.4-2.2.2.2.2.1.1" class="pilcrow">¶</a></p>
+                  <p id="section-3.10.4-2.2.2.2.1">A schema or meta-schema document <span class="bcp14">MAY</span> also select local add-in definitions
+by JSON Pointer. These affect its locally assembled model, not its parent.<a href="#section-3.10.4-2.2.2.2.1" class="pilcrow">¶</a></p>
 </li>
-                    <li class="normal" id="section-3.10.4-2.2.2.2.2.2">
-                      <p id="section-3.10.4-2.2.2.2.2.2.1">JSON Pointers to add-in schema definitions in the same meta-schema
-document.<a href="#section-3.10.4-2.2.2.2.2.2.1" class="pilcrow">¶</a></p>
-</li>
-                  </ul>
+                <li class="normal" id="section-3.10.4-2.2.2.3">
+                  <p id="section-3.10.4-2.2.2.3.1">Every selection <span class="bcp14">MUST</span> resolve to applicable add-in definitions. Unknown
+names, unresolved pointers, conflicting offers, conflicting contributions,
+and inapplicable targets <span class="bcp14">MUST</span> be reported as errors before validation.<a href="#section-3.10.4-2.2.2.3.1" class="pilcrow">¶</a></p>
 </li>
               </ul>
 </li>
           </ul>
+<p id="section-3.10.4-3">A processor first resolves imports and feature selections, then forms an
+effective model with inherited and contributed properties known before closure
+or member-name checks. Imported add-ins target the identified imported
+definition, not an unrelated local type with the same name. The effective
+constraints govern validation, documentation, and projection alike.<a href="#section-3.10.4-3" class="pilcrow">¶</a></p>
+<p id="section-3.10.4-4">When a schema document is validated, named selections augment its parent
+meta-schema. Its own <code>$offers</code> advertises features for its consumers; advertising
+does not activate them. Local assembly and validation against the parent <span class="bcp14">MUST</span>
+be kept distinct. Selecting a parent feature does not implicitly select a local
+offer with the same name.<a href="#section-3.10.4-4" class="pilcrow">¶</a></p>
+<p id="section-3.10.4-5">Effective-model construction <span class="bcp14">MUST NOT</span> modify the source document or a shared
+cached model. Feature contributions are additions, not instance data:
+validation <span class="bcp14">MUST NOT</span> silently add declared properties to an instance.<a href="#section-3.10.4-5" class="pilcrow">¶</a></p>
+<p id="section-3.10.4-6">For example, the Base meta-schema offers <code>JSONStructureUnits</code>. The following
+schema selects that feature so it can declare <code>unit</code> on <code>mass</code>. In turn, the
+schema offers <code>Audit</code> to its own instances:<a href="#section-3.10.4-6" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.10.4-7">
+<pre>
+{
+  "$schema": "https://json-structure.org/meta/base/v0/#",
+  "$id": "https://example.org/Measurement",
+  "name": "Measurement",
+  "$uses": ["JSONStructureUnits"],
+  "$root": "#/definitions/Reading",
+  "$offers": { "Audit": "#/definitions/Audit" },
+  "definitions": {
+    "Reading": {
+      "type": "object",
+      "properties": { "mass": { "type": "double", "unit": "kg" } },
+      "additionalProperties": false
+    },
+    "Audit": {
+      "type": "object",
+      "abstract": true,
+      "$extends": "#/definitions/Reading",
+      "properties": { "recordedBy": { "type": "string" } }
+    }
+  }
+}
+</pre><a href="#section-3.10.4-7" class="pilcrow">¶</a>
+</div>
+<p id="section-3.10.4-8">Without <code>$uses</code>, the instance <code>{"$schema":"https://example.org/Measurement",
+"mass":2}</code> is valid, but adding <code>recordedBy</code> would violate the closed <code>Reading</code>
+type. Selecting <code>Audit</code> makes <code>recordedBy</code> a declared property of <code>Reading</code>
+for this instance:<a href="#section-3.10.4-8" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.10.4-9">
+<pre>
+{
+  "$schema": "https://example.org/Measurement",
+  "$uses": ["Audit"],
+  "mass": 2,
+  "recordedBy": "lab"
+}
+</pre><a href="#section-3.10.4-9" class="pilcrow">¶</a>
+</div>
 </section>
 </div>
 </section>
@@ -4226,7 +4290,18 @@ layout or JSON canonicalization.<a href="#appendix-A-1.5.1" class="pilcrow">¶</
 import-site namespace, and rejection of conflicting offers.<a href="#appendix-A-1.6.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="appendix-A-1.7">
-          <p id="appendix-A-1.7.1">Corrected the binary content annotation examples.<a href="#appendix-A-1.7.1" class="pilcrow">¶</a></p>
+          <p id="appendix-A-1.7.1">Defined root-scoped add-in activation via <code>$uses</code> and assembly of the
+effective model.<a href="#appendix-A-1.7.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-1.8">
+          <p id="appendix-A-1.8.1">Defined string length in Unicode scalar values and clarified that
+<code>maxLength</code> is an enforced upper bound.<a href="#appendix-A-1.8.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-1.9">
+          <p id="appendix-A-1.9.1">Allowed an empty object (<code>{}</code>) in <code>enum</code> to mark an open enumeration.<a href="#appendix-A-1.9.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="appendix-A-1.10">
+          <p id="appendix-A-1.10.1">Corrected the binary content annotation examples.<a href="#appendix-A-1.10.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
