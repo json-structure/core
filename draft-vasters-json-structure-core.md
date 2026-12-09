@@ -2031,6 +2031,11 @@ registry.
   layout or JSON canonicalization.
 - Specified discovery of transitive add-in offers, resolution in the
   import-site namespace, and rejection of conflicting offers.
+- Defined root-scoped add-in activation via `$uses` and assembly of the
+  effective model.
+- Defined string length in Unicode scalar values and clarified that
+  `maxLength` is an enforced upper bound.
+- Allowed an empty object (`{}`) in `enum` to mark an open enumeration.
 - Corrected the binary content annotation examples.
 
 # Changes from draft-vasters-json-structure-core-02
