@@ -28,7 +28,6 @@ About This Document
    Status information for this document may be found at
    https://datatracker.ietf.org/doc/draft-vasters-json-structure-core/.
 
-
    Source for this draft and an issue tracker can be found at
    https://github.com/json-structure/core.
 
@@ -135,7 +134,6 @@ Table of Contents
    Changes from draft-vasters-json-structure-core-02
    Changes from draft-vasters-json-structure-core-01
    Changes from draft-vasters-json-structure-core-00
-   Acknowledgments
    Author's Address
 
 1.  Introduction
@@ -286,8 +284,9 @@ Table of Contents
    validate schema documents and to ensure that schemas are well-formed
    and conform to the JSON Structure specification.
 
-   The meta-schemas for JSON Structure and the extension specifications
-   are enumerated in the Appendix: Metaschemas (Section 3.1.1).
+   The Core meta-schema is available at https://json-
+   structure.org/meta/core/v0/#. The extension specifications describe
+   how to enable their keywords.
 
    Meta-schemas can extend existing meta-schemas by adding new keywords
    or constraints.  The $schema keyword is used to reference the meta-
@@ -970,9 +969,6 @@ Table of Contents
       object defines a type, the name attribute is also the name of the
       type.
 
-   The presence of both keywords identifies the document as a JSON
-   Structure document.
-
    The root object MAY contain the following OPTIONAL keywords:
 
    *  $root: A JSON Pointer that designates a reusable type as the root
@@ -1586,7 +1582,7 @@ Table of Contents
    The choices keyword MUST only be used in schemas of type choice
    (Section 3.2.3.7).
 
-   **Example*:
+   Example:
 
    {
      "type": "choice",
@@ -2358,6 +2354,9 @@ Changes from draft-vasters-json-structure-core-04
 
    *  Corrected the binary content annotation examples.
 
+   *  Fixed the meta-schema reference, root keyword wording, and choice
+      example formatting.
+
 Changes from draft-vasters-json-structure-core-02
 
    *  Fixed grammar error ("an valid" → "a valid") in tuple example.
@@ -2385,10 +2384,6 @@ Changes from draft-vasters-json-structure-core-00
       inheritance for object and tuple types.
 
    *  Fixed inconsistent $ref usage in examples throughout the document.
-
-Acknowledgments
-
-   TODO acknowledge.
 
 Author's Address
 
