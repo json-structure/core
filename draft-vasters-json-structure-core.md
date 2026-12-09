@@ -5,17 +5,13 @@ category: std
 docname: draft-vasters-json-structure-core-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-12-06
+date: 2026-12-09
 consensus: true
-v: 4
+v: 3
 area: Web and Internet Transport
 workgroup: Building Blocks for HTTP APIs
 keyword: Internet-Draft
 venue:
-  group: TBD
-  type: Working Group
-  mail: TBD
-  arch: TBD
   github: "json-structure/core"
   latest: "https://json-structure.github.io/core/draft-vasters-json-structure-core.html"
 author:
@@ -216,8 +212,9 @@ another schema document. Meta-schemas are used to validate schema documents and
 to ensure that schemas are well-formed and conform to the JSON Structure
 specification.
 
-The meta-schemas for JSON Structure and the extension specifications are
-enumerated in the Appendix: Metaschemas ({{schema}}).
+The Core meta-schema is available at
+`https://json-structure.org/meta/core/v0/#`. The extension specifications
+describe how to enable their keywords.
 
 Meta-schemas can extend existing meta-schemas by adding new keywords or
 constraints. The `$schema` keyword is used to reference the meta-schema that a
@@ -833,9 +830,6 @@ The root object MUST contain the following REQUIRED keywords:
 - `name`: A string that provides a name for the document. If the root object
    defines a type, the `name` attribute is also the name of the type.
 
-The presence of both keywords identifies the document as a JSON Structure
-document.
-
 The root object MAY contain the following OPTIONAL keywords:
 
 - `$root`: A JSON Pointer that designates a reusable type as the root type for
@@ -1389,9 +1383,14 @@ specific value. The `const` keyword MUST appear only in schemas with a primitive
 
 ### The `enum` Keyword {#enum-keyword}
 
-Constrains a schema to match one of a specific set of values. The `enum` keyword
-MUST appear only in schemas with a primitive `type`, and all values in the enum
-array MUST match that type. Values MUST be unique.
+The `enum` keyword lists values of a primitive `type`. Each entry MUST match
+that type, except that the empty object `{}` MAY appear once as a marker.
+Listed values MUST be unique.
+
+Without the marker, an instance value MUST match a listed value. With the
+marker, the listed values are known values, but other values of the declared
+type are also permitted. The marker is not an instance value and does not
+relax any other constraint.
 
 **Example**:
 
@@ -1403,6 +1402,9 @@ array MUST match that type. Values MUST be unique.
 ~~~
 
 It is NOT permitted to use `enum` in conjunction with a type union in `type`.
+
+For example, `"enum": ["fast", "slow", {}]` on a `string` also permits
+`"medium"`. Without `{}`, only `"fast"` and `"slow"` are permitted.
 
 ### The `additionalProperties` Keyword {#additionalproperties-keyword}
 
@@ -1432,7 +1434,7 @@ The value of each type name MUST be a schema. Inline compound types are permitte
 
 The `choices` keyword MUST only be used in schemas of type `choice` ({{choice}}).
 
-***Example**:
+Example:
 
 ~~~ json
 {
@@ -1491,12 +1493,18 @@ constraints on types.
 
 ### The `maxLength` Keyword {#maxlength-keyword}
 
-Specifies the maximum allowed length for a string. The `maxLength` keyword MUST
-be used only with `string` types, and the string’s length MUST not exceed this
-value.
+Specifies a non-negative integer bound on the number of Unicode scalar values
+in a decoded `string`. The count is not a byte count, a UTF-16 code-unit count,
+a grapheme-cluster count, or the length of JSON escape text. For example,
+`"\uD83D\uDE00"` counts as one scalar value and `"e\u0301"` as two.
 
-The purpose of `maxLength` is to provide a known storage constraint on the
-maximum length of a string. The value MAY be used for validation.
+JSON Structure strings MUST consist of Unicode scalar values; an unpaired
+surrogate after decoding is invalid. Processors MUST NOT normalize strings
+before counting. The Validation extension's `minLength` uses the same count.
+
+`maxLength` applies to `string`, including the nullable case in {{unions}},
+and validation MUST reject a non-null value exceeding the bound. It also
+declares a storage constraint; it is not merely an optional validation hint.
 
 **Example**:
 
@@ -1736,9 +1744,9 @@ definitions, they count as one offer. If they use the same name but resolve to
 different sets of definitions, the processor MUST reject the conflict. Identical
 pointer strings in different documents need not identify the same definition.
 
-Add-ins are applied to a schema by referencing the add-in name in the `$uses`
-keyword that is available only in instance documents. The `$uses` keyword is a
-set of add-in names that are applied to the schema for the document.
+An instance document selects an add-in offered by its schema by naming it in
+`$uses` at the document root. A schema document is itself an instance of its
+meta-schema and MAY use `$uses` to select an add-in offered by that meta-schema.
 
 ~~~ json
 {
@@ -1756,8 +1764,8 @@ set of add-in names that are applied to the schema for the document.
 
 The `abstract` keyword declares a type as abstract. This prohibits its direct
 use in any type declaration or as the type of a schema element. Abstract types
-are used as base types for extension via `$extends` or as add-in types via
-`$addins`.
+are used as base types for extension via `$extends` or advertised as add-ins via
+`$offers`.
 
 Abstract types are open to extension, not to instance values. They MUST omit
 `additionalProperties`. This openness is not an inherited `true` constraint:
@@ -1779,9 +1787,10 @@ have been merged.
 The `$extends` keyword merges all properties from one or more abstract base
 types into the extending type.
 
-If the type using `$extends` is marked as `abstract` and referenced via
-`$addins`, the composite type _replaces_ the base type in the type model of the
-document.
+A type declared with `abstract: true` and selected through `$uses` as an add-in
+MAY use `$extends` to target a concrete type. For that instance document,
+validation uses the target type with the add-in's properties, not a separately
+assignable subtype. The target declaration in the source schema is unchanged.
 
 - **Value**: A JSON Pointer to an abstract type, or an array of JSON Pointers to
   abstract types.
@@ -1789,7 +1798,8 @@ document.
   - The `$extends` keyword MUST only be used in schemas of type `object` and
     `tuple`, or on an inline `choice` as specified in {{inline-unions}}.
   - The value of `$extends` MUST be a valid JSON Pointer or an array of valid
-    JSON Pointers that point to abstract types within the same document.
+    JSON Pointers that resolve in the effective document. Ordinary inheritance
+    requires abstract bases; a selected add-in MAY target concrete types.
   - The extending type MUST merge the abstract type's properties and constraints
     and MUST NOT redefine any inherited property.
   - When multiple base types are specified, properties are merged in array
@@ -1815,19 +1825,77 @@ add-in schema definitions.
 
 ### The `$uses` Keyword {#uses-keyword}
 
-The `$uses` keyword is used to apply add-in types to a schema _in an instance
-document_ that references the schema. The keyword MAY be used in a meta-schema
-that references a parent schema.
+The `$uses` keyword selects add-ins for the current document. It MUST occur
+only at the root metadata position.
 
 - **Value**: A set of add-in names or JSON Pointers to add-in schema definitions
   in the same meta-schema document.
 - **Rules**:
-  - The `$uses` keyword MUST only be used in instance documents.
-  - The value of `$uses` MUST be a set of strings that are either:
-     - add-in names offered by the schema referenced by `$schema`, including
-       its reachable imported providers, or
-     - JSON Pointers to add-in schema definitions in the same meta-schema
-       document.
+  - Names resolve against offers from the schema selected by `$schema`,
+    including reachable imported providers.
+  - A schema or meta-schema document MAY also select local add-in definitions
+    by JSON Pointer. These affect its locally assembled model, not its parent.
+  - Every selection MUST resolve to applicable add-in definitions. Unknown
+    names, unresolved pointers, conflicting offers, conflicting contributions,
+    and inapplicable targets MUST be reported as errors before validation.
+
+A processor first resolves imports and feature selections, then forms an
+effective model with inherited and contributed properties known before closure
+or member-name checks. Imported add-ins target the identified imported
+definition, not an unrelated local type with the same name. The effective
+constraints govern validation, documentation, and projection alike.
+
+When a schema document is validated, named selections augment its parent
+meta-schema. Its own `$offers` advertises features for its consumers; advertising
+does not activate them. Local assembly and validation against the parent MUST
+be kept distinct. Selecting a parent feature does not implicitly select a local
+offer with the same name.
+
+Effective-model construction MUST NOT modify the source document or a shared
+cached model. Feature contributions are additions, not instance data:
+validation MUST NOT silently add declared properties to an instance.
+
+For example, the Base meta-schema offers `JSONStructureUnits`. The following
+schema selects that feature so it can declare `unit` on `mass`. In turn, the
+schema offers `Audit` to its own instances:
+
+~~~ json
+{
+  "$schema": "https://json-structure.org/meta/base/v0/#",
+  "$id": "https://example.org/Measurement",
+  "name": "Measurement",
+  "$uses": ["JSONStructureUnits"],
+  "$root": "#/definitions/Reading",
+  "$offers": { "Audit": "#/definitions/Audit" },
+  "definitions": {
+    "Reading": {
+      "type": "object",
+      "properties": { "mass": { "type": "double", "unit": "kg" } },
+      "additionalProperties": false
+    },
+    "Audit": {
+      "type": "object",
+      "abstract": true,
+      "$extends": "#/definitions/Reading",
+      "properties": { "recordedBy": { "type": "string" } }
+    }
+  }
+}
+~~~
+
+Without `$uses`, the instance `{"$schema":"https://example.org/Measurement",
+"mass":2}` is valid, but adding `recordedBy` would violate the closed `Reading`
+type. Selecting `Audit` makes `recordedBy` a declared property of `Reading`
+for this instance:
+
+~~~ json
+{
+  "$schema": "https://example.org/Measurement",
+  "$uses": ["Audit"],
+  "mass": 2,
+  "recordedBy": "lab"
+}
+~~~
 
 # Reserved Keywords {#reserved-keywords}
 
@@ -1942,6 +2010,30 @@ registry.
 
 --- back
 
+# Changes from draft-vasters-json-structure-core-04
+{:numbered="false"}
+
+- Clarified the distinction between JSON Structure and JSON Schema, and
+  between a schema document and an instance with an array root.
+- Explained how Alternate Names maps logical identifiers to JSON keys
+  prefixed with `$` or `@`, including the Core meta-schema's bootstrap.
+- Clarified abstract base types and concrete closure, and specified
+  inheritance and selector injection for inline choices.
+- Clarified whole-union annotations and permitted applicable facets on a
+  union of one non-null type and `null`.
+- Added `propertyOrder` for logical property order without changing tuple
+  layout or JSON canonicalization.
+- Specified discovery of transitive add-in offers, resolution in the
+  import-site namespace, and rejection of conflicting offers.
+- Defined root-scoped add-in activation via `$uses` and assembly of the
+  effective model.
+- Defined string length in Unicode scalar values and clarified that
+  `maxLength` is an enforced upper bound.
+- Allowed an empty object (`{}`) in `enum` to mark an open enumeration.
+- Corrected the binary content annotation examples.
+- Fixed the meta-schema reference, root keyword wording, and choice example
+  formatting.
+
 # Changes from draft-vasters-json-structure-core-02
 {:numbered="false"}
 
@@ -1965,9 +2057,3 @@ registry.
   or an array of JSON Pointers, enabling multiple inheritance for object
   and tuple types.
 - Fixed inconsistent `$ref` usage in examples throughout the document.
-
-# Acknowledgments
-{:numbered="false"}
-
-TODO acknowledge.
-
