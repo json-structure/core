@@ -1344,9 +1344,14 @@ specific value. The `const` keyword MUST appear only in schemas with a primitive
 
 ### The `enum` Keyword {#enum-keyword}
 
-Constrains a schema to match one of a specific set of values. The `enum` keyword
-MUST appear only in schemas with a primitive `type`, and all values in the enum
-array MUST match that type. Values MUST be unique.
+The `enum` keyword lists values of a primitive `type`. Each entry MUST match
+that type, except that the empty object `{}` MAY appear once as a marker.
+Listed values MUST be unique.
+
+Without the marker, an instance value MUST match a listed value. With the
+marker, the listed values are known values, but other values of the declared
+type are also permitted. The marker is not an instance value and does not
+relax any other constraint.
 
 **Example**:
 
@@ -1358,6 +1363,9 @@ array MUST match that type. Values MUST be unique.
 ~~~
 
 It is NOT permitted to use `enum` in conjunction with a type union in `type`.
+
+For example, `"enum": ["fast", "slow", {}]` on a `string` also permits
+`"medium"`. Without `{}`, only `"fast"` and `"slow"` are permitted.
 
 ### The `additionalProperties` Keyword {#additionalproperties-keyword}
 
@@ -1426,30 +1434,6 @@ See `tuple` ({{tuple}}) for an example.
 Type annotation keywords provide additional metadata about the underlying type.
 These keywords are used for documentation and validation of additional
 constraints on types.
-
-### The `options` Keyword {#options-keyword}
-
-`options` documents known values without closing the value domain. It MAY occur
-on a primitive type or its nullable union. Its value MUST be an array of objects
-with a REQUIRED `key` and OPTIONAL `description` string. No other members are
-permitted unless an enabled extension defines them.
-
-Each key MUST conform to the declared value type and use its normal JSON
-representation; an `int64` key, for example, is a string. Keys MUST be unique
-under that type's value equality, without lossy numeric conversion. If `enum`
-or `const` is present, every documented key MUST agree with that constraint.
-Unlisted values remain permitted unless another constraint excludes them;
-`options` alone neither changes their encoding nor selects a default.
-
-~~~json
-{
-  "type": "int64",
-  "options": [
-    { "key": "0", "description": "Automatic" },
-    { "key": "1", "description": "Manual" }
-  ]
-}
-~~~
 
 ### The `maxLength` Keyword {#maxlength-keyword}
 
