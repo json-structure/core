@@ -40,6 +40,7 @@ informative:
   RFC1951:
   RFC1952:
   RFC7932:
+  RFC8785:
   JSTRUCT-ALTNAMES:
     title: "JSON Structure Alternate Names"
     author:
@@ -1437,6 +1438,23 @@ defines the order of the properties in the tuple.
 The `tuple` keyword MUST only be used in schemas of type `tuple` ({{tuple}}).
 
 See `tuple` ({{tuple}}) for an example.
+
+### The `propertyOrder` Keyword {#propertyorder-keyword}
+
+`propertyOrder` declares an order for the effective properties of an `object`
+or `tuple`. Its value MUST be an array of logical property names containing
+every declared property exactly once, including inherited and contributed
+properties, and no other names. An extending declaration MUST supply an
+effective list if an inherited list is no longer complete.
+
+The existing `tuple` keyword remains required for tuples. If both keywords
+occur on a tuple, their lists MUST be identical. `propertyOrder` does not require
+ordinary JSON object encoders to preserve an order and does not assign field
+numbers.
+
+JSON Canonicalization Scheme {{RFC8785}} sorts actual encoded property names
+by UTF-16 code units. Its order is not determined by `propertyOrder`, especially
+when alternate JSON names or map keys are used.
 
 ## Type Annotation Keywords {#type-annotation-keywords}
 
