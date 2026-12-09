@@ -5,9 +5,9 @@ category: std
 docname: draft-vasters-json-structure-core-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
-date: 2026-12-06
+date: 2026-12-09
 consensus: true
-v: 4
+v: 3
 area: Web and Internet Transport
 workgroup: Building Blocks for HTTP APIs
 keyword: Internet-Draft
@@ -1941,6 +1941,23 @@ IANA shall be requested to register the parameter `schema` for the
 registry.
 
 --- back
+
+# Changes from draft-vasters-json-structure-core-04
+{:numbered="false"}
+
+- Clarified the distinction between JSON Structure and JSON Schema, and
+  between a schema document and an instance with an array root.
+- Explained how Alternate Names maps logical identifiers to JSON keys
+  prefixed with `$` or `@`, including the Core meta-schema's bootstrap.
+- Clarified abstract base types and concrete closure, and specified
+  inheritance and selector injection for inline choices.
+- Clarified whole-union annotations and permitted applicable facets on a
+  union of one non-null type and `null`.
+- Added `propertyOrder` for logical property order without changing tuple
+  layout or JSON canonicalization.
+- Specified discovery of transitive add-in offers, resolution in the
+  import-site namespace, and rejection of conflicting offers.
+- Corrected the binary content annotation examples.
 
 # Changes from draft-vasters-json-structure-core-02
 {:numbered="false"}
