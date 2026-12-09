@@ -98,7 +98,8 @@ the core schema language with additional, OPTIONAL features:
 - _JSON Structure: Import_ {{JSTRUCT-IMPORT}}: Defines a mechanism for importing
   external schemas and definitions into a schema document. The _effective
   document_ is the document as seen after its imports have been resolved.
-  Imported definitions retain their identity and namespace.
+  An import at the root places definitions in the root namespace. An import
+  inside a named namespace places them under that namespace.
 - _JSON Structure: Alternate Names and Descriptions_ {{JSTRUCT-ALTNAMES}}:
   Provides a mechanism for declaring multilingual descriptions, and alternate
   names and symbols for types and properties.
@@ -1648,8 +1649,11 @@ them.
 
 A schema advertises add-ins by name in its root `$offers` map. A processor MUST
 look for offers in the schema and in each document it imports, directly or
-indirectly. For each offer, the processor resolves the pointers in the effective
-document of the schema that advertises it.
+indirectly. For an imported offer, the processor MUST resolve its pointers
+under the namespace where the definitions were imported. For example, if
+`Audit` points to `#/definitions/Trace` in the source and that schema is
+imported under `People`, the offer points to `#/definitions/People/Trace`
+in the effective document.
 
 If two offers use the same name and resolve to the same set of add-in
 definitions, they count as one offer. If they use the same name but resolve to
