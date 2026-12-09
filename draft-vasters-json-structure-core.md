@@ -1202,6 +1202,12 @@ For example, with `JSONStructureAlternateNames` enabled:
 Here, `required` names the declared property `typeTag`. Its key in a JSON
 instance is `$type`, as in `{"$type": "example"}`.
 
+The Core meta-schema uses the same convention for its own keywords. It
+declares `schema` with `"altnames": {"json": "$schema"}` and lists `schema`
+in `required`. To describe itself without depending on an extension profile,
+it offers and selects `JSONStructureKeywordNames`, which permits only the
+`json` purpose of `altnames` on property declarations.
+
 ## Structural Keywords {#structural-keywords}
 
 ### The `type` Keyword {#type-keyword}
