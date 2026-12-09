@@ -106,7 +106,10 @@ Complementing _JSON Structure_ are a set of extension specifications that extend
 the core schema language with additional, OPTIONAL features:
 
 - _JSON Structure: Import_ {{JSTRUCT-IMPORT}}: Defines a mechanism for importing
-  external schemas and definitions into a schema document.
+  external schemas and definitions into a schema document. The _effective
+  document_ is the document as seen after its imports have been resolved.
+  An import at the root places definitions in the root namespace. An import
+  inside a named namespace places them under that namespace.
 - _JSON Structure: Alternate Names and Descriptions_ {{JSTRUCT-ALTNAMES}}:
   Provides a mechanism for declaring multilingual descriptions, and alternate
   names and symbols for types and properties.
@@ -1720,9 +1723,18 @@ definitions of add-in types are not part of the main schema by default, but are
 injected into the designated schema type when the document author chooses to use
 them.
 
-Add-in types are advertised in the schema document through the `$offers`
-keyword, which is a map that defines add-in names for add-in schema definitions
-that exist in the document.
+A schema advertises add-ins by name in its root `$offers` map. A processor MUST
+look for offers in the schema and in each document it imports, directly or
+indirectly. For an imported offer, the processor MUST resolve its pointers
+under the namespace where the definitions were imported. For example, if
+`Audit` points to `#/definitions/Trace` in the source and that schema is
+imported under `People`, the offer points to `#/definitions/People/Trace`
+in the effective document.
+
+If two offers use the same name and resolve to the same set of add-in
+definitions, they count as one offer. If they use the same name but resolve to
+different sets of definitions, the processor MUST reject the conflict. Identical
+pointer strings in different documents need not identify the same definition.
 
 Add-ins are applied to a schema by referencing the add-in name in the `$uses`
 keyword that is available only in instance documents. The `$uses` keyword is a
@@ -1795,8 +1807,8 @@ add-in schema definitions.
   - The `$offers` keyword MUST only be used in the root object of a schema
     document.
   - The value of `$offers` MUST be a map where each key is a string and each
-    value is a JSON Pointer to an add-in schema definition in the same document
-    or a set of JSON Pointers to add-in schema definitions in the same document.
+    value is a JSON Pointer to an add-in schema definition in the effective
+    document, or a set of such pointers, including imported definitions.
     If the value is a set, the add-in name selects all add-in schema definitions
     at the same time.
   - The keys in the `$offers` map MUST be unique.
@@ -1812,8 +1824,8 @@ that references a parent schema.
 - **Rules**:
   - The `$uses` keyword MUST only be used in instance documents.
   - The value of `$uses` MUST be a set of strings that are either:
-     - add-in names advertised in the `$offers` keyword of the schema document
-       referenced by the `$schema` keyword of the instance document or
+     - add-in names offered by the schema referenced by `$schema`, including
+       its reachable imported providers, or
      - JSON Pointers to add-in schema definitions in the same meta-schema
        document.
 
