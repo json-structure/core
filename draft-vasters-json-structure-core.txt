@@ -105,6 +105,7 @@ Table of Contents
        3.7.9.  The choices Keyword
        3.7.10. The selector Keyword
        3.7.11. The tuple Keyword
+       3.7.12. The propertyOrder Keyword
      3.8.  Type Annotation Keywords
        3.8.1.  The maxLength Keyword
        3.8.2.  The precision Keyword
@@ -1584,6 +1585,25 @@ Table of Contents
 
    See tuple (Section 3.2.3.5) for an example.
 
+3.7.12.  The propertyOrder Keyword
+
+   propertyOrder declares an order for the effective properties of an
+   object or tuple.  Its value MUST be an array of logical property
+   names containing every declared property exactly once, including
+   inherited and contributed properties, and no other names.  An
+   extending declaration MUST supply an effective list if an inherited
+   list is no longer complete.
+
+   The existing tuple keyword remains required for tuples.  If both
+   keywords occur on a tuple, their lists MUST be identical.
+   propertyOrder does not require ordinary JSON object encoders to
+   preserve an order and does not assign field numbers.
+
+   JSON Canonicalization Scheme [RFC8785] sorts actual encoded property
+   names by UTF-16 code units.  Its order is not determined by
+   propertyOrder, especially when alternate JSON names or map keys are
+   used.
+
 3.8.  Type Annotation Keywords
 
    Type annotation keywords provide additional metadata about the
@@ -2187,6 +2207,11 @@ Table of Contents
    [RFC7932]  Alakuijala, J. and Z. Szabadka, "Brotli Compressed Data
               Format", RFC 7932, DOI 10.17487/RFC7932, July 2016,
               <https://www.rfc-editor.org/rfc/rfc7932>.
+
+   [RFC8785]  Rundgren, A., Jordan, B., and S. Erdtman, "JSON
+              Canonicalization Scheme (JCS)", RFC 8785,
+              DOI 10.17487/RFC8785, June 2020,
+              <https://www.rfc-editor.org/rfc/rfc8785>.
 
 Changes from draft-vasters-json-structure-core-02
 

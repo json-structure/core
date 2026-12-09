@@ -1274,6 +1274,9 @@ and databases and other data formats is straightforward.<a href="#section-abstra
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.7.2.11">
                     <p id="section-toc.1-1.3.2.7.2.11.1"><a href="#section-3.7.11" class="auto internal xref">3.7.11</a>. <a href="#name-the-tuple-keyword" class="internal xref">The <code>tuple</code> Keyword</a></p>
 </li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.7.2.12">
+                    <p id="section-toc.1-1.3.2.7.2.12.1"><a href="#section-3.7.12" class="auto internal xref">3.7.12</a>. <a href="#name-the-propertyorder-keyword" class="internal xref">The <code>propertyOrder</code> Keyword</a></p>
+</li>
                 </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.8">
@@ -3342,6 +3345,25 @@ defines the order of the properties in the tuple.<a href="#section-3.7.11-1" cla
 <p id="section-3.7.11-3">See <code>tuple</code> (<a href="#tuple" class="auto internal xref">Section 3.2.3.5</a>) for an example.<a href="#section-3.7.11-3" class="pilcrow">¶</a></p>
 </section>
 </div>
+<div id="propertyorder-keyword">
+<section id="section-3.7.12">
+          <h4 id="name-the-propertyorder-keyword">
+<a href="#section-3.7.12" class="section-number selfRef">3.7.12. </a><a href="#name-the-propertyorder-keyword" class="section-name selfRef">The <code>propertyOrder</code> Keyword</a>
+          </h4>
+<p id="section-3.7.12-1"><code>propertyOrder</code> declares an order for the effective properties of an <code>object</code>
+or <code>tuple</code>. Its value <span class="bcp14">MUST</span> be an array of logical property names containing
+every declared property exactly once, including inherited and contributed
+properties, and no other names. An extending declaration <span class="bcp14">MUST</span> supply an
+effective list if an inherited list is no longer complete.<a href="#section-3.7.12-1" class="pilcrow">¶</a></p>
+<p id="section-3.7.12-2">The existing <code>tuple</code> keyword remains required for tuples. If both keywords
+occur on a tuple, their lists <span class="bcp14">MUST</span> be identical. <code>propertyOrder</code> does not require
+ordinary JSON object encoders to preserve an order and does not assign field
+numbers.<a href="#section-3.7.12-2" class="pilcrow">¶</a></p>
+<p id="section-3.7.12-3">JSON Canonicalization Scheme <span>[<a href="#RFC8785" class="cite xref">RFC8785</a>]</span> sorts actual encoded property names
+by UTF-16 code units. Its order is not determined by <code>propertyOrder</code>, especially
+when alternate JSON names or map keys are used.<a href="#section-3.7.12-3" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 <div id="type-annotation-keywords">
@@ -4125,8 +4147,12 @@ registry.<a href="#section-9-2" class="pilcrow">¶</a></p>
 <span class="refAuthor">Deutsch, P.</span>, <span class="refTitle">"GZIP file format specification version 4.3"</span>, <span class="seriesInfo">RFC 1952</span>, <span class="seriesInfo">DOI 10.17487/RFC1952</span>, <time datetime="1996-05" class="refDate">May 1996</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc1952">https://www.rfc-editor.org/rfc/rfc1952</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC7932">[RFC7932]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Alakuijala, J.</span> and <span class="refAuthor">Z. Szabadka</span>, <span class="refTitle">"Brotli Compressed Data Format"</span>, <span class="seriesInfo">RFC 7932</span>, <span class="seriesInfo">DOI 10.17487/RFC7932</span>, <time datetime="2016-07" class="refDate">July 2016</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7932">https://www.rfc-editor.org/rfc/rfc7932</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8785">[RFC8785]</dt>
+      <dd>
+<span class="refAuthor">Rundgren, A.</span>, <span class="refAuthor">Jordan, B.</span>, and <span class="refAuthor">S. Erdtman</span>, <span class="refTitle">"JSON Canonicalization Scheme (JCS)"</span>, <span class="seriesInfo">RFC 8785</span>, <span class="seriesInfo">DOI 10.17487/RFC8785</span>, <time datetime="2020-06" class="refDate">June 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8785">https://www.rfc-editor.org/rfc/rfc8785</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
