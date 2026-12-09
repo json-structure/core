@@ -1324,22 +1324,25 @@ Table of Contents
    underscore and MAY contain letters, digits, and underscores.  Keys
    and type names are case-sensitive.
 
-   If names need to contain characters outside of this range, consider
-   using the [JSTRUCT-ALTNAMES] extension specification to define those.
+   Some JSON specifications prefix special property names with $ or @ to
+   distinguish them from ordinary properties.  Neither prefix is
+   permitted in an identifier.  To represent these or other names
+   outside the permitted range, declare a conforming property name and
+   give its JSON spelling using the json purpose of altnames
+   [JSTRUCT-ALTNAMES].
 
-   Dollar-prefixed JSON property names are a common case.  Declare a
-   conforming logical name and use the json purpose of altnames
-   [JSTRUCT-ALTNAMES] for the encoded name.  With
-   JSONStructureAlternateNames enabled, this property declaration uses
-   "$type" in JSON:
+   For example, with JSONStructureAlternateNames enabled:
 
    {
-     "typeTag": { "type": "string", "altnames": { "json": "$type" } }
+     "type": "object",
+     "properties": {
+       "typeTag": { "type": "string", "altnames": { "json": "$type" } }
+     },
+     "required": ["typeTag"]
    }
 
-   Name-based declarations, including required, still use typeTag.  This
-   mapping does not apply to Core's own dollar-prefixed schema keywords,
-   whose syntax and meaning are defined separately.
+   Here, required names the declared property typeTag.  Its key in a
+   JSON instance is $type, as in {"$type": "example"}.
 
 3.7.  Structural Keywords
 
