@@ -3244,19 +3244,25 @@ specific value. The <code>const</code> keyword <span class="bcp14">MUST</span> a
           <h4 id="name-the-enum-keyword">
 <a href="#section-3.7.7" class="section-number selfRef">3.7.7. </a><a href="#name-the-enum-keyword" class="section-name selfRef">The <code>enum</code> Keyword</a>
           </h4>
-<p id="section-3.7.7-1">Constrains a schema to match one of a specific set of values. The <code>enum</code> keyword
-<span class="bcp14">MUST</span> appear only in schemas with a primitive <code>type</code>, and all values in the enum
-array <span class="bcp14">MUST</span> match that type. Values <span class="bcp14">MUST</span> be unique.<a href="#section-3.7.7-1" class="pilcrow">¶</a></p>
-<p id="section-3.7.7-2"><strong>Example</strong>:<a href="#section-3.7.7-2" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.7.7-3">
+<p id="section-3.7.7-1">The <code>enum</code> keyword lists values of a primitive <code>type</code>. Each entry <span class="bcp14">MUST</span> match
+that type, except that the empty object <code>{}</code> <span class="bcp14">MAY</span> appear once as a marker.
+Listed values <span class="bcp14">MUST</span> be unique.<a href="#section-3.7.7-1" class="pilcrow">¶</a></p>
+<p id="section-3.7.7-2">Without the marker, an instance value <span class="bcp14">MUST</span> match a listed value. With the
+marker, the listed values are known values, but other values of the declared
+type are also permitted. The marker is not an instance value and does not
+relax any other constraint.<a href="#section-3.7.7-2" class="pilcrow">¶</a></p>
+<p id="section-3.7.7-3"><strong>Example</strong>:<a href="#section-3.7.7-3" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.7.7-4">
 <pre>
 {
   "type": "string",
   "enum": ["value1", "value2", "value3"]
 }
-</pre><a href="#section-3.7.7-3" class="pilcrow">¶</a>
+</pre><a href="#section-3.7.7-4" class="pilcrow">¶</a>
 </div>
-<p id="section-3.7.7-4">It is NOT permitted to use <code>enum</code> in conjunction with a type union in <code>type</code>.<a href="#section-3.7.7-4" class="pilcrow">¶</a></p>
+<p id="section-3.7.7-5">It is NOT permitted to use <code>enum</code> in conjunction with a type union in <code>type</code>.<a href="#section-3.7.7-5" class="pilcrow">¶</a></p>
+<p id="section-3.7.7-6">For example, <code>"enum": ["fast", "slow", {}]</code> on a <code>string</code> also permits
+<code>"medium"</code>. Without <code>{}</code>, only <code>"fast"</code> and <code>"slow"</code> are permitted.<a href="#section-3.7.7-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="additionalproperties-keyword">
