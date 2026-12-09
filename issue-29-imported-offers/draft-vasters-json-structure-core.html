@@ -1404,7 +1404,8 @@ the core schema language with additional, <span class="bcp14">OPTIONAL</span> fe
           <p id="section-1-5.1.1"><em>JSON Structure: Import</em> <span>[<a href="#JSTRUCT-IMPORT" class="cite xref">JSTRUCT-IMPORT</a>]</span>: Defines a mechanism for importing
 external schemas and definitions into a schema document. The <em>effective
 document</em> is the document as seen after its imports have been resolved.
-Imported definitions retain their identity and namespace.<a href="#section-1-5.1.1" class="pilcrow">¶</a></p>
+An import at the root places definitions in the root namespace. An import
+inside a named namespace places them under that namespace.<a href="#section-1-5.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-1-5.2">
           <p id="section-1-5.2.1"><em>JSON Structure: Alternate Names and Descriptions</em> <span>[<a href="#JSTRUCT-ALTNAMES" class="cite xref">JSTRUCT-ALTNAMES</a>]</span>:
@@ -3601,8 +3602,11 @@ injected into the designated schema type when the document author chooses to use
 them.<a href="#section-3.10-7" class="pilcrow">¶</a></p>
 <p id="section-3.10-8">A schema advertises add-ins by name in its root <code>$offers</code> map. A processor <span class="bcp14">MUST</span>
 look for offers in the schema and in each document it imports, directly or
-indirectly. For each offer, the processor resolves the pointers in the effective
-document of the schema that advertises it.<a href="#section-3.10-8" class="pilcrow">¶</a></p>
+indirectly. For an imported offer, the processor <span class="bcp14">MUST</span> resolve its pointers
+under the namespace where the definitions were imported. For example, if
+<code>Audit</code> points to <code>#/definitions/Trace</code> in the source and that schema is
+imported under <code>People</code>, the offer points to <code>#/definitions/People/Trace</code>
+in the effective document.<a href="#section-3.10-8" class="pilcrow">¶</a></p>
 <p id="section-3.10-9">If two offers use the same name and resolve to the same set of add-in
 definitions, they count as one offer. If they use the same name but resolve to
 different sets of definitions, the processor <span class="bcp14">MUST</span> reject the conflict. Identical
