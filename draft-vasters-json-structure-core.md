@@ -12,10 +12,6 @@ area: Web and Internet Transport
 workgroup: Building Blocks for HTTP APIs
 keyword: Internet-Draft
 venue:
-  group: TBD
-  type: Working Group
-  mail: TBD
-  arch: TBD
   github: "json-structure/core"
   latest: "https://json-structure.github.io/core/draft-vasters-json-structure-core.html"
 author:
@@ -216,8 +212,9 @@ another schema document. Meta-schemas are used to validate schema documents and
 to ensure that schemas are well-formed and conform to the JSON Structure
 specification.
 
-The meta-schemas for JSON Structure and the extension specifications are
-enumerated in the Appendix: Metaschemas ({{schema}}).
+The Core meta-schema is available at
+`https://json-structure.org/meta/core/v0/#`. The extension specifications
+describe how to enable their keywords.
 
 Meta-schemas can extend existing meta-schemas by adding new keywords or
 constraints. The `$schema` keyword is used to reference the meta-schema that a
@@ -833,9 +830,6 @@ The root object MUST contain the following REQUIRED keywords:
 - `name`: A string that provides a name for the document. If the root object
    defines a type, the `name` attribute is also the name of the type.
 
-The presence of both keywords identifies the document as a JSON Structure
-document.
-
 The root object MAY contain the following OPTIONAL keywords:
 
 - `$root`: A JSON Pointer that designates a reusable type as the root type for
@@ -1440,7 +1434,7 @@ The value of each type name MUST be a schema. Inline compound types are permitte
 
 The `choices` keyword MUST only be used in schemas of type `choice` ({{choice}}).
 
-***Example**:
+Example:
 
 ~~~ json
 {
@@ -2037,6 +2031,8 @@ registry.
   `maxLength` is an enforced upper bound.
 - Allowed an empty object (`{}`) in `enum` to mark an open enumeration.
 - Corrected the binary content annotation examples.
+- Fixed the meta-schema reference, root keyword wording, and choice example
+  formatting.
 
 # Changes from draft-vasters-json-structure-core-02
 {:numbered="false"}
@@ -2061,9 +2057,3 @@ registry.
   or an array of JSON Pointers, enabling multiple inheritance for object
   and tuple types.
 - Fixed inconsistent `$ref` usage in examples throughout the document.
-
-# Acknowledgments
-{:numbered="false"}
-
-TODO acknowledge.
-
