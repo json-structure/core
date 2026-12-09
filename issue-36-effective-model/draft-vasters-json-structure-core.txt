@@ -158,6 +158,9 @@ Table of Contents
 
    *  _JSON Structure: Import_ [JSTRUCT-IMPORT]: Defines a mechanism for
       importing external schemas and definitions into a schema document.
+      The _effective document_ is the document as seen after its imports
+      have been resolved.  Imported definitions retain their identity
+      and namespace.
 
    *  _JSON Structure: Alternate Names and Descriptions_
       [JSTRUCT-ALTNAMES]: Provides a mechanism for declaring
@@ -1775,24 +1778,22 @@ Table of Contents
    schema by default, but are injected into the designated schema type
    when the document author chooses to use them.
 
-   Add-in types are advertised in the schema document through the
-   $offers keyword, which is a map that defines add-in names for add-in
-   schema definitions that resolve in its effective definitions after
-   imports.
+   A schema advertises add-ins by name in its root $offers map.  A
+   processor MUST look for offers in the schema and in each document it
+   imports, directly or indirectly.  For each offer, the processor
+   resolves the pointers in the effective document of the schema that
+   advertises it.
 
-   An imported document's root offers remain available through the
-   reachable import graph [JSTRUCT-IMPORT], including transitive
-   imports.  Their definitions and target types retain the imported
-   document's identity and namespace.  A processor MUST resolve this
-   graph rather than assume a global list of feature names.  Repeated
-   advertisements of the same resolved definitions are equivalent;
-   advertisements of different definitions under one name are a conflict
-   and MUST be rejected.
+   If two offers use the same name and resolve to the same set of add-in
+   definitions, they count as one offer.  If they use the same name but
+   resolve to different sets of definitions, the processor MUST reject
+   the conflict.  Identical pointer strings in different documents need
+   not identify the same definition.
 
-   Add-ins are applied to a schema by referencing the add-in name in the
-   $uses keyword at the document root.  A schema is itself an instance
-   of its meta-schema, so it MAY select features offered by that parent
-   in the same way.
+   An instance document selects an add-in offered by its schema by
+   naming it in $uses at the document root.  A schema document is itself
+   an instance of its meta-schema and MAY use $uses to select an add-in
+   offered by that meta-schema.
 
    {
      "$schema": "https://schemas.vasters.com/Addresses",
@@ -1836,10 +1837,11 @@ Table of Contents
    The $extends keyword merges all properties from one or more abstract
    base types into the extending type.
 
-   An abstract type selected as an add-in MAY extend a concrete target.
-   Its properties augment that target in the effective model for the
-   selected document; they do not create a separately assignable
-   subtype.
+   A type declared with abstract: true and selected through $uses as an
+   add-in MAY use $extends to target a concrete type.  For that instance
+   document, validation uses the target type with the add-in's
+   properties, not a separately assignable subtype.  The target
+   declaration in the source schema is unchanged.
 
    *  *Value*: A JSON Pointer to an abstract type, or an array of JSON
       Pointers to abstract types.
@@ -1887,8 +1889,7 @@ Table of Contents
 3.10.4.  The $uses Keyword
 
    The $uses keyword selects add-ins for the current document.  It MUST
-   occur only at the root metadata position.  The same spelling inside
-   data does not activate a feature.
+   occur only at the root metadata position.
 
    *  *Value*: A set of add-in names or JSON Pointers to add-in schema
       definitions in the same meta-schema document.
@@ -1925,6 +1926,44 @@ Table of Contents
    shared cached model.  Feature contributions are additions, not
    instance data: validation MUST NOT silently add declared properties
    to an instance.
+
+   For example, the Base meta-schema offers JSONStructureUnits.  The
+   following schema selects that feature so it can declare unit on mass.
+   In turn, the schema offers Audit to its own instances:
+
+   {
+     "$schema": "https://json-structure.org/meta/base/v0/#",
+     "$id": "https://example.org/Measurement",
+     "name": "Measurement",
+     "$uses": ["JSONStructureUnits"],
+     "$root": "#/definitions/Reading",
+     "$offers": { "Audit": "#/definitions/Audit" },
+     "definitions": {
+       "Reading": {
+         "type": "object",
+         "properties": { "mass": { "type": "double", "unit": "kg" } },
+         "additionalProperties": false
+       },
+       "Audit": {
+         "type": "object",
+         "abstract": true,
+         "$extends": "#/definitions/Reading",
+         "properties": { "recordedBy": { "type": "string" } }
+       }
+     }
+   }
+
+   Without $uses, the instance {"$schema":"https://example.org/
+   Measurement", "mass":2} is valid, but adding recordedBy would violate
+   the closed Reading type.  Selecting Audit makes recordedBy a declared
+   property of Reading for this instance:
+
+   {
+     "$schema": "https://example.org/Measurement",
+     "$uses": ["Audit"],
+     "mass": 2,
+     "recordedBy": "lab"
+   }
 
 4.  Reserved Keywords
 
