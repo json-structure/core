@@ -3062,6 +3062,11 @@ purpose of <code>altnames</code> <span>[<a href="#JSTRUCT-ALTNAMES" class="cite 
 </div>
 <p id="section-3.6-5">Here, <code>required</code> names the declared property <code>typeTag</code>. Its key in a JSON
 instance is <code>$type</code>, as in <code>{"$type": "example"}</code>.<a href="#section-3.6-5" class="pilcrow">¶</a></p>
+<p id="section-3.6-6">The Core meta-schema uses the same convention for its own keywords. It
+declares <code>schema</code> with <code>"altnames": {"json": "$schema"}</code> and lists <code>schema</code>
+in <code>required</code>. To describe itself without depending on an extension profile,
+it offers and selects <code>JSONStructureKeywordNames</code>, which permits only the
+<code>json</code> purpose of <code>altnames</code> on property declarations.<a href="#section-3.6-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="structural-keywords">
