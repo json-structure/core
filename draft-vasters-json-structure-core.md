@@ -96,7 +96,9 @@ Complementing _JSON Structure_ are a set of extension specifications that extend
 the core schema language with additional, OPTIONAL features:
 
 - _JSON Structure: Import_ {{JSTRUCT-IMPORT}}: Defines a mechanism for importing
-  external schemas and definitions into a schema document.
+  external schemas and definitions into a schema document. The _effective
+  document_ is the document as seen after its imports have been resolved.
+  Imported definitions retain their identity and namespace.
 - _JSON Structure: Alternate Names and Descriptions_ {{JSTRUCT-ALTNAMES}}:
   Provides a mechanism for declaring multilingual descriptions, and alternate
   names and symbols for types and properties.
@@ -1644,17 +1646,15 @@ definitions of add-in types are not part of the main schema by default, but are
 injected into the designated schema type when the document author chooses to use
 them.
 
-Add-in types are advertised in the schema document through the `$offers`
-keyword, which is a map that defines add-in names for add-in schema definitions
-that resolve in its effective definitions after imports.
+A schema advertises add-ins by name in its root `$offers` map. A processor MUST
+look for offers in the schema and in each document it imports, directly or
+indirectly. For each offer, the processor resolves the pointers in the effective
+document of the schema that advertises it.
 
-An imported document's root offers remain available through the reachable
-import graph {{JSTRUCT-IMPORT}}, including transitive imports. Their definitions
-and target types retain the imported document's identity and namespace.
-A processor MUST resolve this graph rather than assume a global list of
-feature names. Repeated advertisements of the same resolved definitions are
-equivalent; advertisements of different definitions under one name are a
-conflict and MUST be rejected.
+If two offers use the same name and resolve to the same set of add-in
+definitions, they count as one offer. If they use the same name but resolve to
+different sets of definitions, the processor MUST reject the conflict. Identical
+pointer strings in different documents need not identify the same definition.
 
 Add-ins are applied to a schema by referencing the add-in name in the `$uses`
 keyword at the document root. A schema is itself an instance of its meta-schema,
