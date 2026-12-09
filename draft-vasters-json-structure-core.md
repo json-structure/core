@@ -1429,12 +1429,18 @@ constraints on types.
 
 ### The `maxLength` Keyword {#maxlength-keyword}
 
-Specifies the maximum allowed length for a string. The `maxLength` keyword MUST
-be used only with `string` types, and the string’s length MUST not exceed this
-value.
+Specifies a non-negative integer bound on the number of Unicode scalar values
+in a decoded `string`. The count is not a byte count, a UTF-16 code-unit count,
+a grapheme-cluster count, or the length of JSON escape text. For example,
+`"\uD83D\uDE00"` counts as one scalar value and `"e\u0301"` as two.
 
-The purpose of `maxLength` is to provide a known storage constraint on the
-maximum length of a string. The value MAY be used for validation.
+JSON Structure strings MUST consist of Unicode scalar values; an unpaired
+surrogate after decoding is invalid. Processors MUST NOT normalize strings
+before counting. The Validation extension's `minLength` uses the same count.
+
+`maxLength` applies to `string`, including the nullable case in {{unions}},
+and validation MUST reject a non-null value exceeding the bound. It also
+declares a storage constraint; it is not merely an optional validation hint.
 
 **Example**:
 
