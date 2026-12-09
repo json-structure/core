@@ -1410,7 +1410,10 @@ the core schema language with additional, <span class="bcp14">OPTIONAL</span> fe
 <ul class="normal">
 <li class="normal" id="section-1-6.1">
           <p id="section-1-6.1.1"><em>JSON Structure: Import</em> <span>[<a href="#JSTRUCT-IMPORT" class="cite xref">JSTRUCT-IMPORT</a>]</span>: Defines a mechanism for importing
-external schemas and definitions into a schema document.<a href="#section-1-6.1.1" class="pilcrow">¶</a></p>
+external schemas and definitions into a schema document. The <em>effective
+document</em> is the document as seen after its imports have been resolved.
+An import at the root places definitions in the root namespace. An import
+inside a named namespace places them under that namespace.<a href="#section-1-6.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-1-6.2">
           <p id="section-1-6.2.1"><em>JSON Structure: Alternate Names and Descriptions</em> <span>[<a href="#JSTRUCT-ALTNAMES" class="cite xref">JSTRUCT-ALTNAMES</a>]</span>:
@@ -3683,13 +3686,21 @@ might be applied to any <em>StreetAddress</em> types in a document:<a href="#sec
 definitions of add-in types are not part of the main schema by default, but are
 injected into the designated schema type when the document author chooses to use
 them.<a href="#section-3.10-7" class="pilcrow">¶</a></p>
-<p id="section-3.10-8">Add-in types are advertised in the schema document through the <code>$offers</code>
-keyword, which is a map that defines add-in names for add-in schema definitions
-that exist in the document.<a href="#section-3.10-8" class="pilcrow">¶</a></p>
-<p id="section-3.10-9">Add-ins are applied to a schema by referencing the add-in name in the <code>$uses</code>
+<p id="section-3.10-8">A schema advertises add-ins by name in its root <code>$offers</code> map. A processor <span class="bcp14">MUST</span>
+look for offers in the schema and in each document it imports, directly or
+indirectly. For an imported offer, the processor <span class="bcp14">MUST</span> resolve its pointers
+under the namespace where the definitions were imported. For example, if
+<code>Audit</code> points to <code>#/definitions/Trace</code> in the source and that schema is
+imported under <code>People</code>, the offer points to <code>#/definitions/People/Trace</code>
+in the effective document.<a href="#section-3.10-8" class="pilcrow">¶</a></p>
+<p id="section-3.10-9">If two offers use the same name and resolve to the same set of add-in
+definitions, they count as one offer. If they use the same name but resolve to
+different sets of definitions, the processor <span class="bcp14">MUST</span> reject the conflict. Identical
+pointer strings in different documents need not identify the same definition.<a href="#section-3.10-9" class="pilcrow">¶</a></p>
+<p id="section-3.10-10">Add-ins are applied to a schema by referencing the add-in name in the <code>$uses</code>
 keyword that is available only in instance documents. The <code>$uses</code> keyword is a
-set of add-in names that are applied to the schema for the document.<a href="#section-3.10-9" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-3.10-10">
+set of add-in names that are applied to the schema for the document.<a href="#section-3.10-10" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.10-11">
 <pre>
 {
   "$schema": "https://schemas.vasters.com/Addresses",
@@ -3700,7 +3711,7 @@ set of add-in names that are applied to the schema for the document.<a href="#se
   "zip": "00001",
   "instructions": "Leave at the back door"
 }
-</pre><a href="#section-3.10-10" class="pilcrow">¶</a>
+</pre><a href="#section-3.10-11" class="pilcrow">¶</a>
 </div>
 <div id="abstract-keyword">
 <section id="section-3.10.1">
@@ -3803,8 +3814,8 @@ document.<a href="#section-3.10.3-2.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
                 <li class="normal" id="section-3.10.3-2.2.2.2">
                   <p id="section-3.10.3-2.2.2.2.1">The value of <code>$offers</code> <span class="bcp14">MUST</span> be a map where each key is a string and each
-value is a JSON Pointer to an add-in schema definition in the same document
-or a set of JSON Pointers to add-in schema definitions in the same document.
+value is a JSON Pointer to an add-in schema definition in the effective
+document, or a set of such pointers, including imported definitions.
 If the value is a set, the add-in name selects all add-in schema definitions
 at the same time.<a href="#section-3.10.3-2.2.2.2.1" class="pilcrow">¶</a></p>
 </li>
@@ -3839,8 +3850,8 @@ in the same meta-schema document.<a href="#section-3.10.4-2.1.1" class="pilcrow"
                   <p id="section-3.10.4-2.2.2.2.1">The value of <code>$uses</code> <span class="bcp14">MUST</span> be a set of strings that are either:<a href="#section-3.10.4-2.2.2.2.1" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-3.10.4-2.2.2.2.2.1">
-                      <p id="section-3.10.4-2.2.2.2.2.1.1">add-in names advertised in the <code>$offers</code> keyword of the schema document
-referenced by the <code>$schema</code> keyword of the instance document or<a href="#section-3.10.4-2.2.2.2.2.1.1" class="pilcrow">¶</a></p>
+                      <p id="section-3.10.4-2.2.2.2.2.1.1">add-in names offered by the schema referenced by <code>$schema</code>, including
+its reachable imported providers, or<a href="#section-3.10.4-2.2.2.2.2.1.1" class="pilcrow">¶</a></p>
 </li>
                     <li class="normal" id="section-3.10.4-2.2.2.2.2.2">
                       <p id="section-3.10.4-2.2.2.2.2.2.1">JSON Pointers to add-in schema definitions in the same meta-schema
